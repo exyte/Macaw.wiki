@@ -1,1 +1,5 @@
-Welcome to the Macaw wiki!
+# What is Macaw?
+
+# API Reference
+
+## Animation
