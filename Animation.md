@@ -35,8 +35,8 @@ Use `animation.remove()` to completely remove animation from queue
 Animation progress can be observed:
 ```swift
 animation.currentProgress.addListener { (oldValue, newValue) in
-			...
-		}
+...
+}
 
 ```
 And manually changed:
@@ -52,10 +52,29 @@ let sequence = [animation1,
                 animation2,
                 animation3].animationSequence()
 ```
+Sequences support all animation operations
+```swift
+macawView.addAnimation(sequence, autoPlay: false)
 
+...
 
-## Loop Animation
+sequence.play()
+```
 
-## Repetitive Animation
-
-## Reverted Animation
+## Animation modificators
+Animations support various modificators:
+```swift
+animation.revert()
+animation.easeIn()
+animation.easeOut()
+animation.looped()
+```
+Modificators can be chained:
+```swift
+animation.revert().easeIn()
+```
+It is especially helpful with looped animations:
+```swift
+animation.looped().infiniteLoop()
+animation.looped().loop(n) // n - number of animation loops
+```
