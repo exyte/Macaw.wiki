@@ -78,3 +78,25 @@ It is especially helpful with looped animations:
 animation.looped().infiniteLoop()
 animation.looped().loop(n) // n - number of animation loops
 ```
+## Animation path
+Complex animation can be achieved using `PathAnimation`:
+```swift
+let path = [
+             AnimationPathFrameMake(Transform.move(220, my: 320 + 50 * sin(0.0)).scale(0.15, sy: 0.15), position: 0.0),
+             AnimationPathFrameMake(Transform.move(180, my: 320 + 50 * sin(M_PI * 0.5)).scale(0.15, sy: 0.15), position: 0.25),
+             AnimationPathFrameMake(Transform.move(140, my: 320 + 50 * sin(M_PI)).scale(0.15, sy: 0.15), position: 0.5),
+             AnimationPathFrameMake(Transform.move(100, my: 320 + 50 * sin(M_PI * 1.5)).scale(0.15, sy: 0.15), position: 0.75),
+             AnimationPathFrameMake(Transform.move(60, my: 320 + 50 * sin(M_PI * 2.0)).scale(0.15, sy: 0.15), position: 1.0)
+		]
+let pathAnimation = PathAnimation(observableValue: groupNode.posProperty,
+                    path: path,
+                    animationDuration: 3.0)
+
+```
+Path can be set as function of progress:
+```swift
+let animation = PathAnimation(observableValue: groupNode.posProperty,
+                function: { t in
+                              return Transform.move(50.0 + 300 * t, my: 100 + 50 * sin(M_PI * t * 6.0)).scale(0.15, sy: 0.15)
+}, animationDuration: 6.0)
+```
