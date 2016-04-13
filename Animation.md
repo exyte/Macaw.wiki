@@ -1,6 +1,43 @@
 ## Animation
+Basic use of animation:
+
+```swift
+let animation = Animation(observableValue: groupNode.posProperty,
+			finalValue: Transform.move(100, my: 320).scale(0.075, sy: 0.075),
+			animationDuration: 1.5)
+```
+Passing observable value as first argument with initial value to start animation from.
+Start value is also customisable:
+```swift
+public required init(observableValue: ObservableValue<T>, startValue: T, finalValue: T, animationDuration: Double)
+```
+To start animation simply call:
+```swift
+macawView.addAnimation(animation)
+```
+It will start animating automatically.
+Animation also can be ruled manually:
+```swift
+macawView.addAnimation(animation, autoPlay: false)
+
+...
+
+animation.play()
+
+...
+
+animation.pause()
+
+```
+Use `animation.remove()` to completely remove animation from queue
 
 ## Animation Sequence
+Animation objects can be sequenced
+```swift
+let sequence = [animation1,
+                animation2,
+                animation3].animationSequence()
+```
 
 ## Loop Animation
 
