@@ -100,3 +100,27 @@ let animation = PathAnimation(observableValue: groupNode.posProperty,
                               return Transform.move(50.0 + 300 * t, my: 100 + 50 * sin(M_PI * t * 6.0)).scale(0.15, sy: 0.15)
 }, animationDuration: 6.0)
 ```
+## Animations collection
+Collections of animations support animation state related operations:
+```swift
+[
+ animation1,
+ animation2
+].playAnimations()
+
+[
+ animation1,
+ animation2
+].pauseAnimations()
+
+[
+ animation1,
+ animation2
+].moveAnimationsToPosition(value)
+
+[
+ animation1,
+ animation2
+].removeAnimations()
+
+```
