@@ -31,6 +31,20 @@ animation.pause()
 ```
 Use `animation.remove()` to completely remove animation from queue
 
+## Observing animation
+Animation progress can be observed:
+```swift
+animation.currentProgress.addListener { (oldValue, newValue) in
+			...
+		}
+
+```
+And manually changed:
+```swift
+animation.moveToPosition(updatedValue)
+```
+Progress is a value between 0.0 and 1.0
+
 ## Animation Sequence
 Animation objects can be sequenced
 ```swift
@@ -38,6 +52,7 @@ let sequence = [animation1,
                 animation2,
                 animation3].animationSequence()
 ```
+
 
 ## Loop Animation
 
