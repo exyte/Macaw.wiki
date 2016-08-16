@@ -9,10 +9,6 @@ class MyView: MacawView {
         super.init(node: MyView.newScene(), coder: aDecoder)
     }
 
-    required init?(node: Node?, coder aDecoder: NSCoder) {
-        super.init(node: node, coder: aDecoder)
-    }
-
     private static func newScene() -> Node {
         return Text(text: "Hello World!", pos: .move(100, my: 100))
     }
