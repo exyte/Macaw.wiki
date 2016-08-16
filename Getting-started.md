@@ -1,4 +1,40 @@
 ## MacawView
+
+MacawView is a main class used to embed Macaw scene into your Cocoa UI. It extends UIView and allow you to specify a scene. Usually you create your own view extended from MacawView with predefined scene:
+
+```swift
+class MyView: MacawView {
+
+    required init?(coder aDecoder: NSCoder) {
+        super.init(node: MyView.newScene(), coder: aDecoder)
+    }
+
+    required init?(node: Node?, coder aDecoder: NSCoder) {
+        super.init(node: node, coder: aDecoder)
+    }
+
+    private static func newScene() -> Node {
+        return Text(text: "Hello World!", pos: .move(100, my: 100))
+    }
+
+}
+```
+
+**TODO:** Because of [#40](../issues/40) and [#41](../issues/41), the real `newScene` looks as following:
+```swift
+    private static func newScene() -> Node {
+        return Group(contents: [
+            Text(
+                text: "Hello World!",
+                font: Font(),
+                fill: Color.black,
+                pos: .move(100, my: 100)
+            )]
+        )
+    }
+
+```
+
 ## scene
 ## geometry
 ## draw
