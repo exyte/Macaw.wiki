@@ -38,3 +38,5 @@ class MyView: MacawView {
 ## animation
 ## events
 ## SVG
+
+Macaw has built in SVG support. You could use `SVGParser.parse` method to read SVG file into Macaw scene. Feel free to combine SVG files, add animations/transforms and include it to another Macaw scene.
