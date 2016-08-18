@@ -32,6 +32,13 @@ class MyView: MacawView {
 ```
 
 ## scene
+
+Macaw allows you to build a 2D scene graph. There are 4 node types which can be used to build your scene:
+* Group - container used to group other nodes
+* Text - node for text rendering
+* Image - raster image which can be rendered within a scene
+* Shape - any geometry object
+
 ## geometry
 ## draw
 ## effects
