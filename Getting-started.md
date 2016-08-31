@@ -1,4 +1,4 @@
-## MacawView
+# MacawView
 
 MacawView is a main class used to embed Macaw scene into your Cocoa UI. It extends UIView and allow you to specify a scene. Usually you create your own view extended from MacawView with predefined scene:
 
@@ -16,7 +16,7 @@ class MyView: MacawView {
 }
 ```
 
-## scene
+# scene
 
 Macaw allows you to build a 2D scene graph. There are 4 node types which can be used to build your scene:
 * Group - container used to group other nodes
@@ -24,11 +24,11 @@ Macaw allows you to build a 2D scene graph. There are 4 node types which can be 
 * Image - raster image which can be rendered within a scene
 * Shape - any geometry object
 
-## geometry
-## draw
-## effects
-## animation
-## events
-## SVG
+# geometry
+# draw
+# effects
+# animation
+# events
+# SVG
 
 Macaw has built in SVG support. You could use `SVGParser.parse` method to read SVG file into Macaw scene. Feel free to combine SVG files, add animations/transforms and include it to another scene.
