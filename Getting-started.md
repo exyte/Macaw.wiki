@@ -10,7 +10,7 @@ class MyView: MacawView {
     }
 
     private static func newScene() -> Node {
-        return Text(text: "Hello World!", pos: .move(100, my: 100))
+        return Text(text: "Hello World!", place: .move(dx: 100, dy: 100))
     }
 
 }
