@@ -16,21 +16,6 @@ class MyView: MacawView {
 }
 ```
 
-**TODO:** Because of [#40](../issues/40) and [#41](../issues/41), the real `newScene` looks as following:
-```swift
-    private static func newScene() -> Node {
-        return Group(contents: [
-            Text(
-                text: "Hello World!",
-                font: Font(),
-                fill: Color.black,
-                pos: .move(100, my: 100)
-            )]
-        )
-    }
-
-```
-
 ## scene
 
 Macaw allows you to build a 2D scene graph. There are 4 node types which can be used to build your scene:
