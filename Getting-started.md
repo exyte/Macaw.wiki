@@ -62,36 +62,26 @@ private static func newScene() -> Node {
 
 That's how it looks:
 
-<img src="https://www.dropbox.com/s/ifigfobhf8s829y/macaw-howto-001.png?dl=1" height="300">
-
-## Node
-
-Each node has common properties:
-* `visible: Bool`
-* `tag: [String]`
-* `place: Transform`
-* `opaque: Bool`
-* `opacity: Double`
-* `clip: Locus?`
-* `effect: Effect?`
-
-## Text
-
-* `text: String`
-* `font: Font?`
-* `fill: Fill`
-* `align: Align`
-* `baseline: Baseline`
-
-## Image
-## Shape
-## Group
+<img src="https://www.dropbox.com/s/ifigfobhf8s829y/macaw-howto-001.png?dl=1" height="280">
 
 # geometry
 # draw
-# effects
-# animation
 # events
+
+```swift
+private static func newScene() -> Node {
+	let shape = Shape(form: Rect(x: 100, y: 100, w: 100, h: 100), fill: Color.blue)
+	_ = shape.onTap.subscribeNext { tap in
+		shape.place = shape.place.move(dx: 10, dy: 0)
+	}
+	return shape
+}
+```
+
+<img src="https://www.dropbox.com/s/tqz6msaobp1bqp3/macaw-howto-002.gif?dl=1">
+
+# animation
+
 # SVG
 
 Macaw has built in SVG support. You could use `SVGParser.parse` method to read SVG file into Macaw scene. Feel free to combine SVG files, add animations/transforms and include it to another scene.
