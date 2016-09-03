@@ -18,11 +18,51 @@ class MyView: MacawView {
 
 # scene
 
-Macaw allows you to build a 2D scene graph. There are 4 types of nodes which can be used to build your scene:
-* Text - node for text rendering
-* Image - raster image which can be rendered within a scene
-* Shape - any geometry object
-* Group - container used to group other nodes
+Macaw allows you to build a 2D scene graph. You can combine text, images and geometry objects to build your scene. Let's try to draw something using all types of nodes:
+
+```swift
+private static func newScene() -> Node {
+	// node for text rendering
+	let text = Text(
+		// specify a text
+		text: "Some text",
+		// font name/size or skip this property to use default system font
+		font: Font(name: "Serif", size: 21),
+		// text color, black by default
+		fill: Color.green,
+		// baseline used to align text vertically, top by default
+		baseline: .bottom)
+
+	// node for geometry objects
+	let shape = Shape(
+		// Macaw has various geometry primitives, for example rectangle
+		form: Rect(w: 100, h: 30),
+		// filled with some color
+		fill: Color.fuchsia,
+		// and/or having some border
+		stroke: Stroke(fill: Color.blue, width: 2))
+
+	// node for raster image
+	let image = Image(
+		// path to a file
+		src: "macaw.png",
+		// scale image to match width=100
+		w: 100,
+		// affine transformation used to place node relative to its parent
+		place: .move(dx: 0, dy: 35))
+
+	// container node used to group other nodes
+	return Group(
+		// specify array of nodes to group
+		contents: [text, shape, image],
+		// apply properties, common for all children, for example place, opacity, etc.
+		place: .move(dx: 100, dy: 100))
+}
+```
+
+That's how it looks:
+
+<img src="https://www.dropbox.com/s/ifigfobhf8s829y/macaw-howto-001.png?dl=1" height="300">
 
 ## Node
 
