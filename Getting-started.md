@@ -70,7 +70,6 @@ Various geometry objects:
 
 <img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487">
 
-# draw
 # events
 
 ```swift
