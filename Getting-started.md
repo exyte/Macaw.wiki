@@ -62,9 +62,14 @@ private static func newScene() -> Node {
 
 That's how it looks:
 
-<img src="https://www.dropbox.com/s/ifigfobhf8s829y/macaw-howto-001.png?dl=1" height="280">
+<img src="https://www.dropbox.com/s/ifigfobhf8s829y/macaw-howto-001.png?dl=1" width="487">
 
 # geometry
+
+Various geometry objects:
+
+<img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487">
+
 # draw
 # events
 
@@ -84,4 +89,18 @@ private static func newScene() -> Node {
 
 # SVG
 
-Macaw has built in SVG support. You could use `SVGParser.parse` method to read SVG file into Macaw scene. Feel free to combine SVG files, add animations/transforms and include it to another scene.
+Macaw has built in SVG support. You could use `SVGParser.parse` method to read SVG file into Macaw scene.
+
+```swift
+class SVGTigerView: MacawView {
+
+	required init?(coder aDecoder: NSCoder) {
+		super.init(node: SVGParser.parse(path: "tiger"), coder: aDecoder)
+	}
+
+}
+```
+
+<img src="https://www.dropbox.com/s/p84o7komopmb2yn/macaw-howto-004.png?dl=1" width="487">
+
+Feel free to combine SVG files, add animations/transforms and include it to another scene.
