@@ -86,6 +86,8 @@ private static func newScene() -> Node {
 
 # animation
 
+Animation is a process of changing scene properties in time.
+
 # SVG
 
 Macaw has built in SVG support. You could use `SVGParser.parse` method to read SVG file into Macaw scene.
