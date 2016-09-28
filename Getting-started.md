@@ -1,24 +1,23 @@
 # MacawView
 
-MacawView is a main class used to embed Macaw scene into your Cocoa UI. It extends UIView and allow you to specify a scene. Usually you create your own view extended from MacawView with predefined scene:
+MacawView is a main class used to embed Macaw UI into your Cocoa interface. It extends UIView and can be used as a custom class for a view. Usually you create your own view extended from the MacawView with predefined structure:
 
 ```swift
 class MyView: MacawView {
 
-    required init?(coder aDecoder: NSCoder) {
-        super.init(node: MyView.newScene(), coder: aDecoder)
-    }
-
-    private static func newScene() -> Node {
-        return Text(text: "Hello World!", place: .move(dx: 100, dy: 100))
-    }
+	required init?(coder aDecoder: NSCoder) {
+		let text = Text(text: "Hello, World!", place: .move(dx: 145, dy: 100))
+		super.init(node: text, coder: aDecoder)
+	}
 
 }
 ```
 
+<img src="https://www.dropbox.com/s/o4xe3eezk4zv901/macaw-readme-001.png?dl=1" width="475">
+
 # scene
 
-Macaw allows you to build a 2D scene graph. You can combine text, images and geometry objects to build your scene. Let's try to draw something using all types of nodes:
+Macaw allows you describe your interface as a combination of text, images and geometry objects. Such combination is called a [scene graph](https://en.wikipedia.org/wiki/Scene_graph), or just a scene. Let's try to draw something using all types of nodes:
 
 ```swift
 private static func newScene() -> Node {
