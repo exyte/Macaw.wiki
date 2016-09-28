@@ -3,6 +3,8 @@
 MacawView is a main class used to embed Macaw UI into your Cocoa interface. It extends UIView and can be used as a custom class for a view. Usually you create your own view extended from the MacawView with predefined structure:
 
 ```swift
+import Macaw
+
 class MyView: MacawView {
 
 	required init?(coder aDecoder: NSCoder) {
@@ -17,7 +19,35 @@ class MyView: MacawView {
 
 # scene
 
-Macaw allows you describe your interface as a combination of text, images and geometry objects. Such combination is called a [scene graph](https://en.wikipedia.org/wiki/Scene_graph), or just a scene. Let's try to draw something using all types of nodes:
+Macaw allows you describe your interface as a combination of text, images and geometry objects. Such combination is called a [scene graph](https://en.wikipedia.org/wiki/Scene_graph), or just a scene. Let's go through the all elements we can use to define a scene.
+
+### Shape
+
+Shape is a node in our scene representing geometry elements. It has three major properties:
+* form - is it rectangle, circle, polygon or whatever else?
+* fill - colors inside the shape
+* stroke - colors of the border around the shape
+
+Let's create a simple shape:
+
+```swift
+class MyView: MacawView {
+
+    required init?(coder aDecoder: NSCoder) {
+        let shape = Shape(form: Rect(x: 100, y: 75, w: 175, h: 30),
+                          fill: Color(val: 0xfcc07c),
+                          stroke: Stroke(fill: Color(val: 0xff9e4f), width: 2))
+        super.init(node: shape, coder: aDecoder)
+    }
+
+}
+```
+
+Macaw has various geometry objects:
+
+<img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487">
+
+### Temp
 
 ```swift
 private static func newScene() -> Node {
@@ -62,12 +92,6 @@ private static func newScene() -> Node {
 That's how it looks:
 
 <img src="https://www.dropbox.com/s/ifigfobhf8s829y/macaw-howto-001.png?dl=1" width="487">
-
-# geometry
-
-Various geometry objects:
-
-<img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487">
 
 # events
 
