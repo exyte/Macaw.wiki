@@ -74,7 +74,34 @@ Use a style which makes your code easier to read.
 
 ### Text
 
+Another basic node in our scene is Text. It has following properties:
+* `text` - the string we would like to display
+* `fill` - text color
+* `font` - name/size of a text font
+* `align`/`baseline` - properties used to align text on the screen
+
+Let's draw some text:
+
+```swift
+class MyView: MacawView {
+
+    required init?(coder aDecoder: NSCoder) {
+        let text = Text(text: "Sample",
+                        font: Font(name: "Serif", size: 72),
+                        fill: Color.blue)
+        super.init(node: text, coder: aDecoder)
+    }
+
+}
+```
+
+<img src="https://www.dropbox.com/s/cke4jtyi5k1tdx0/howto-text-1.png?dl=1" width="475">
+
+
+
 ### Image
+
+### Group
 
 ### Temp
 
