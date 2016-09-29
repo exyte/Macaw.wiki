@@ -24,11 +24,11 @@ Macaw allows you describe your interface as a combination of text, images and ge
 ### Shape
 
 Shape is a node in a scene representing geometry element. It has three major properties:
-* form - is it rectangle, circle, polygon or whatever else?
-* fill - colors inside the shape
-* stroke - colors of the border around the shape
+* `form` - is it rectangle, circle, polygon or whatever else?
+* `fill` - colors inside the shape
+* `stroke` - colors of the border around the shape
 
-Let's take a look at simple shape:
+Let's take a look at a simple shape:
 
 ```swift
 class MyView: MacawView {
@@ -70,7 +70,11 @@ Macaw allows to use declarative style for scene definition as well as functional
 let shape = Rect(x: 100, y: 75, w: 175, h: 30).round(r: 5).fill(with: Color(val: 0xfcc07c))
 ```
 
-Use the style which makes your code easier to read.
+Use a style which makes your code easier to read.
+
+### Text
+
+### Image
 
 ### Temp
 
