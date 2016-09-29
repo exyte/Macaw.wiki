@@ -23,12 +23,12 @@ Macaw allows you describe your interface as a combination of text, images and ge
 
 ### Shape
 
-Shape is a node in our scene representing geometry elements. It has three major properties:
+Shape is a node in a scene representing geometry element. It has three major properties:
 * form - is it rectangle, circle, polygon or whatever else?
 * fill - colors inside the shape
 * stroke - colors of the border around the shape
 
-Let's create a simple shape:
+Let's take a look at simple shape:
 
 ```swift
 class MyView: MacawView {
@@ -46,12 +46,31 @@ class MyView: MacawView {
 <img src="https://www.dropbox.com/s/nofv63qzmoqdnus/howto-shape-1.png?dl=1" width="475">
 
 Macaw is using [Cocoa coordinate system](https://developer.apple.com/library/content/documentation/General/Conceptual/Devpedia-CocoaApp/CoordinateSystem.html). For instance, in the example above we draw a rectangle at `x=100` and `width=175` which horizontally center it on the iPhone 6/6S screen. To support various screen sizes you have two options:
-* use fixed size for your view and align it on the device using Cocoa layout manager
+* use fixed size for your view and align it on a device using Cocoa layout manager
 * layout scene on your own using actual size. Fortunately, vector graphics used by Macaw is highly scalable.
 
-We just draw a simple rectangle, but Macaw has various geometry primitives you can use:
+We just draw a simple rectangle, however Macaw has various geometry primitives you can use:
 
 <img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487">
+
+For example, let's change our example to use round rectangle:
+```swift
+let shape = Shape(
+    fill: Color(val: 0xfcc07c),
+    form: RoundRect(
+        rect: Rect(x: 100, y: 75, w: 175, h: 30),
+        rx: 5, ry: 5))
+```
+
+<img src="https://www.dropbox.com/s/pz15oibsbqncbiv/howto-shape-2.png?dl=1" width="475">
+
+Macaw allows to use declarative style for scene definition as well as functional style. For example, that's how the code above will look like in the functional style:
+
+```swift
+let shape = Rect(x: 100, y: 75, w: 175, h: 30).round(r: 5).fill(with: Color(val: 0xfcc07c))
+```
+
+Use the style which makes your code easier to read.
 
 ### Temp
 
