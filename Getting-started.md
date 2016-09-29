@@ -43,7 +43,13 @@ class MyView: MacawView {
 }
 ```
 
-Macaw has various geometry objects:
+<img src="https://www.dropbox.com/s/nofv63qzmoqdnus/howto-shape-1.png?dl=1" width="475">
+
+Macaw is using [Cocoa coordinate system](https://developer.apple.com/library/content/documentation/General/Conceptual/Devpedia-CocoaApp/CoordinateSystem.html). For instance, in the example above we draw a rectangle at `x=100` and `width=175` which horizontally center it on the iPhone 6/6S screen. To support various screen sizes you have two options:
+* use fixed size for your view and align it on the device using Cocoa layout manager
+* layout scene on your own using actual size. Fortunately, vector graphics used by Macaw is highly scalable.
+
+We just draw a simple rectangle, but Macaw has various geometry primitives you can use:
 
 <img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487">
 
