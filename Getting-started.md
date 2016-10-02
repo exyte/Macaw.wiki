@@ -19,7 +19,7 @@ class MyView: MacawView {
 
 # scene
 
-Macaw allows you describe your interface as a combination of text, images and geometry objects. Such combination is called a [scene graph](https://en.wikipedia.org/wiki/Scene_graph), or just a scene. Let's go through the all elements we can use to define a scene.
+Macaw allows you to describe your interface as a combination of text, images and geometry objects. Such combination is called a [scene graph](https://en.wikipedia.org/wiki/Scene_graph), or just a scene. Let's go through the all elements we can use to define a scene.
 
 ### Shape
 
@@ -97,11 +97,76 @@ class MyView: MacawView {
 
 <img src="https://www.dropbox.com/s/cke4jtyi5k1tdx0/howto-text-1.png?dl=1" width="475">
 
+As you may notice, Text doesn't have specific position like Shape. That's because every node has property `place` which allows to arrange node on a scene relative to its parent, and even rotate and/or scale it. We'll discuss this property in details below, but for now we can use it in the following way:
 
+```swift
+text.place = .move(dx: 100, dy: 75)
+```
 
-### Image
+<img src="https://www.dropbox.com/s/8lpbfkoq722ol03/howto-text-2.png?dl=1" width="475">
+
+By default, text is placed relative to its top left corner. To center text horizontally we can use `align` property:
+
+```swift
+text.place = .move(dx: 375 / 2, dy: 75)
+text.align = .mid
+```
+
+<img src="https://www.dropbox.com/s/udb59c9zr4pc5pr/howto-text-3.png?dl=1" width="475">
+
+We can also you `baseline` property to align text vertically.
 
 ### Group
+
+Now, we can combine several elements together using Group node. It has only one major property `contents`: array of nodes to combine.
+
+```swift
+class MyView: MacawView {
+
+    required init?(coder aDecoder: NSCoder) {
+        let shape = Shape(
+            form: Rect(x: -100, y: -15, w: 200, h: 30).round(r: 3),
+            fill: Color(val: 0xff9e4f),
+            place: .move(dx: 375 / 2, dy: 75))
+        let text = Text(
+            text: "Start",
+            font: Font(name: "Serif", size: 21),
+            fill: Color.white,
+            align: .mid,
+            baseline: .mid,
+            place: .move(dx: 375 / 2, dy: 75))
+        let group = Group(contents: [shape, text])
+        super.init(node: group, coder: aDecoder)
+    }
+
+}
+```
+
+<img src="https://www.dropbox.com/s/h1nvxtl8wub6rf0/howto-group-1.png?dl=1" width="475">
+
+Note that we align text and choose shape form so that center of each node was in the (0,0) point, and then we move each node to the center of the screen. Actually, we don't need to move each node in the group, because we can move the group itself. Let's update our code a little bit:
+
+```swift
+class MyView: MacawView {
+
+    required init?(coder aDecoder: NSCoder) {
+        let shape = Shape(
+            form: Rect(x: -100, y: -15, w: 200, h: 30).round(r: 5),
+            fill: Color(val: 0xff9e4f))
+        let text = Text(
+            text: "Start",
+            font: Font(name: "Serif", size: 21),
+            fill: Color.white,
+            align: .mid,
+            baseline: .mid)
+        let group = Group(contents: [shape, text], place: .move(dx: 375 / 2, dy: 75))
+        super.init(node: group, coder: aDecoder)
+    }
+
+}
+```
+
+### Image
 
 ### Temp
 
