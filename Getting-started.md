@@ -168,6 +168,22 @@ class MyView: MacawView {
 
 ### Image
 
+Final node in our arsenal is Image. It has following properties:
+* `src` - path to a raster image
+* `w`/`h` - width/height used to draw image on the screen
+* `xAlign`/`yAlign`/`aspectRatio` - alignment properties
+
+Let's add some image on our scene:
+
+```swift
+let image = Image(src: "charts.png", w: 30, place: .move(dx: -55, dy: -15))
+let group = Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 75))
+```
+
+<img src="https://www.dropbox.com/s/0k5coqodrk08kz3/howto-image-1.png?dl=1" width="475">
+
+If width and height are not specified then original image size will be used. If only width or only height specified, then another parameter will be calculated to keep proportion.
+
 ### Temp
 
 ```swift
