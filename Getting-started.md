@@ -17,7 +17,7 @@ class MyView: MacawView {
 
 <img src="https://www.dropbox.com/s/o4xe3eezk4zv901/macaw-readme-001.png?dl=1" width="475">
 
-# scene
+# Scene
 
 Macaw allows you to describe your interface as a combination of text, images and geometry objects. Such combination is called a [scene graph](https://en.wikipedia.org/wiki/Scene_graph), or just a scene. Let's go through the all elements we can use to define a scene.
 
@@ -184,69 +184,120 @@ let group = Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 
 
 If width and height are not specified then original image size will be used. If only width or only height specified, then another parameter will be calculated to keep proportion.
 
-### Temp
+# Coloring
 
 ```swift
-private static func newScene() -> Node {
-	// node for text rendering
-	let text = Text(
-		// specify a text
-		text: "Some text",
-		// font name/size or skip this property to use default system font
-		font: Font(name: "Serif", size: 21),
-		// text color, black by default
-		fill: Color.green,
-		// baseline used to align text vertically, top by default
-		baseline: .bottom)
-
-	// node for geometry objects
-	let shape = Shape(
-		// Macaw has various geometry primitives, for example rectangle
-		form: Rect(w: 100, h: 30),
-		// filled with some color
-		fill: Color.fuchsia,
-		// and/or having some border
-		stroke: Stroke(fill: Color.blue, width: 2))
-
-	// node for raster image
-	let image = Image(
-		// path to a file
-		src: "macaw.png",
-		// scale image to match width=100
-		w: 100,
-		// affine transformation used to place node relative to its parent
-		place: .move(dx: 0, dy: 35))
-
-	// container node used to group other nodes
-	return Group(
-		// specify array of nodes to group
-		contents: [text, shape, image],
-		// apply properties, common for all children, for example place, opacity, etc.
-		place: .move(dx: 100, dy: 100))
-}
+let shape = Shape(
+    form: Rect(x: -100, y: -15, w: 200, h: 30).round(r: 5),
+    fill: LinearGradient(
+        y2: 1,
+        stops: [
+            Stop(offset: 0, color: Color(val: 0xfcc07c)),
+            Stop(offset: 1, color: Color(val: 0xfc7600))]),
+    stroke: Stroke(fill: Color(val: 0xff9e4f), width: 1))
 ```
 
-That's how it looks:
+<img src="https://www.dropbox.com/s/4tm1vdgvtcyfk28/howto-coloring-1.png?dl=1" width="475">
 
-<img src="https://www.dropbox.com/s/ifigfobhf8s829y/macaw-howto-001.png?dl=1" width="487">
+# Events
 
-# events
+Events allow user to interact with a scene. With Macaw you can handle tap/rotate/pan or pinch event on any node. Let's include the following line of code to the end of our `init` method:
 
 ```swift
-private static func newScene() -> Node {
-	let shape = Shape(form: Rect(x: 100, y: 100, w: 100, h: 100), fill: Color.blue)
-	_ = shape.onTap.subscribeNext { tap in
-		shape.place = shape.place.move(dx: 10, dy: 0)
-	}
-	return shape
-}
+_ = shape.onTap.subscribeNext { event in text.fill = Color.maroon }
 ```
 
-<img src="https://www.dropbox.com/s/tqz6msaobp1bqp3/macaw-howto-002.gif?dl=1">
+Once user click on the button it will change title color to maroon:
+
+<img src="https://www.dropbox.com/s/ugoir6s2t2auunp/howto-events-1.png?dl=1" width="475">
+
+Macaw is using very powerful [RxSwift](https://github.com/ReactiveX/RxSwift) framework to work with events.
+
+If you will run this example, you may found that events doesn't work when you click to the center of the button. That's because you actually clicking to the text which intercept shape events. We can handle this issue by adding same event handlers to text and image. However, the better solution would be to mark text and image as nodes which should not receive any events. This can be done by using 'opaque' property:
+
+```swift
+let text = Text(
+    text: "Show",
+    font: Font(name: "Serif", size: 21),
+    fill: Color.white,
+    align: .mid,
+    baseline: .mid,
+    place: .move(dx: 15, dy: 0),
+    opaque: false)
+let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
+```
 
 # animation
 
 Animation is a process of changing scene properties in time.
+
+Final scene:
+
+```swift
+
+import Macaw
+
+class MyView: MacawView {
+
+    required init?(coder aDecoder: NSCoder) {
+        let shape = Shape(
+            form: Rect(x: -100, y: -15, w: 200, h: 30).round(r: 5),
+            fill: LinearGradient(
+                y2: 1,
+                stops: [
+                    Stop(offset: 0, color: Color(val: 0xfcc07c)),
+                    Stop(offset: 1, color: Color(val: 0xfc7600))]),
+            stroke: Stroke(fill: Color(val: 0xff9e4f), width: 1))
+        let text = Text(
+            text: "Show",
+            font: Font(name: "Serif", size: 21),
+            fill: Color.white,
+            align: .mid,
+            baseline: .mid,
+            place: .move(dx: 15, dy: 0))
+        let image = Image(src: "opa.png", w: 30, place: .move(dx: -40, dy: -15))
+        let button = Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 75))
+
+        let data : [Double] = [101, 142, 66, 178, 92]
+        let chart = MyView.createChart(data)
+        
+        super.init(node: Group(contents: [button, chart.0]), coder: aDecoder)
+
+        _ = shape.onTap.subscribeNext { tap in
+            chart.1.play()
+        }
+    }
+
+    private static func createChart(data: [Double]) -> (Group, Animation) {
+        var items: [Node] = []
+        var animations : [Animation] = []
+        for i in 1...6 {
+            let shift = 200 - Double(i) * 30.0
+            items.append(Line(x1: -5, y1: shift, x2: 275, y2: shift).stroke(fill: Color(val: 0xF0F0F0)))
+            items.append(Text(text: "\(i*30)", align: .max, baseline: .mid, place: .move(dx: -10, dy: shift)))
+        }
+        let colors = [0xf08c00, 0xbf1a04, 0xffd505, 0x8fcc16, 0xd1aae3].map { val in Color(val: val)}
+        for (i, item) in data.enumerate() {
+            let bar = Rect(x: Double(i) * 50 + 25, y: 0, w: 30, h: item).fill(with: gradient(colors[i]))
+            let place1 = Transform.move(dx: 0, dy: 200).scale(sx: 1, sy: 0)
+            let place2 = Transform.move(dx: 0, dy: 200 - data[i])
+            bar.place = place1
+            animations.append(bar.placeVar.animation(from: place1, to: place2, delay: 2 + Double(i) * 0.1))
+            items.append(bar)
+        }
+        
+        items.append(Line(x1: 0, y1: 200, x2: 275, y2: 200).stroke())
+        items.append(Line(x1: 0, y1: 0, x2: 0, y2: 200).stroke())
+        return (Group(contents: items, place: .move(dx: 50, dy: 200)), animations.combine())
+    }
+
+    private static func gradient(color: Color) -> LinearGradient {
+        return LinearGradient(y2: 1, stops: [Stop(offset: 0, color: color), Stop(offset: 1, color: Color.rgba(r: color.r(), g: color.g(), b: color.b(), a: 0.3))])
+    }
+}
+```
+
+<img src="https://www.dropbox.com/s/766wpt4tx6bf0ph/howto-animation-1.gif?dl=1" width="460">
 
 # SVG
 
