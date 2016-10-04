@@ -1,3 +1,21 @@
+This tutorial explains core Macaw concepts and introduces its API. By the end of the tutorial, we'll create simple application with animated bar chart.
+
+<img src="https://www.dropbox.com/s/766wpt4tx6bf0ph/howto-animation-1.gif?dl=1" width="460">
+
+# Table of contents
+
+  * [MacawView](#macawview)
+  * [Scene](#scene)
+    * [Shape](#shape)
+    * [Text](#text)
+    * [Group](#group)
+    * [Image](#image)
+  * [Coloring](#coloring)
+  * [Events](#events)
+  * [Charts](#charts)
+  * [Animation](#animation)
+  * [SVG](#svg)
+
 # MacawView
 
 MacawView is a main class used to embed Macaw UI into your Cocoa interface. It extends UIView and can be used as a custom class for a view. Usually you create your own view extended from the MacawView with predefined structure:
@@ -21,7 +39,7 @@ class MyView: MacawView {
 
 Macaw allows you to describe your interface as a combination of text, images and geometry objects. Such combination is called a [scene graph](https://en.wikipedia.org/wiki/Scene_graph), or just a scene. Let's go through the all elements we can use to define a scene.
 
-### Shape
+## Shape
 
 Shape is a node in a scene representing geometry element. It has three major properties:
 * `form` - is it rectangle, circle, polygon or whatever else?
@@ -72,7 +90,7 @@ let shape = Rect(x: 100, y: 75, w: 175, h: 30).round(r: 5).fill(with: Color(val:
 
 Use a style which makes your code easier to read.
 
-### Text
+## Text
 
 Another basic node in our scene is Text. It has following properties:
 * `text` - the string we would like to display
@@ -116,7 +134,7 @@ text.align = .mid
 
 We can also you `baseline` property to align text vertically.
 
-### Group
+## Group
 
 Now, we can combine several elements together using Group node. It has only one major property `contents`: array of nodes to combine.
 
@@ -166,7 +184,7 @@ class MyView: MacawView {
 }
 ```
 
-### Image
+## Image
 
 Final node in our arsenal is Image. It has following properties:
 * `src` - path to a raster image
