@@ -160,7 +160,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/h1nvxtl8wub6rf0/howto-group-1.png?dl=1" width="475">
+<img src="https://www.dropbox.com/s/irmixfytmqk1x6e/howto-group-1.png?dl=1" width="475">
 
 Note that we align text and choose shape form so that center of each node was in the (0,0) point, and then we move each node to the center of the screen. Actually, we don't need to move each node in the group, because we can move the group itself. Let's update our code a little bit:
 
