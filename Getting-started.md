@@ -204,14 +204,54 @@ If width and height are not specified then original image size will be used. If 
 
 # Coloring
 
+We already saw that we can use a predefined color or specify it as a hex number:
+
+```swift
+let color1 = Color.blue
+let color2 = Color(val: 0xfcc07c)
+```
+
+In the Color class you may find other utilities to create it:
+
+```swift
+let color3 = Color.rgb(r: 123, g: 17, b: 199)
+let color4 = Color.rgba(r: 46, g: 142, b: 17, a: 0.2)
+// etc.
+```
+
+Also Macaw supports linear and radial gradients which you can use to fill/stroke your nodes. Every gradient needs direction and a set of colors with offset positions. Full gradient declaration looks as following:
+
+```swift
+let fill = LinearGradient(
+    // we can define direction as a line from the (x1, y1) to the (x2, y2) points
+    x1: 0, y1: 0, x2: 0, y2: 1,
+    // when userSpace is true, direction line will be declared in the node coordinate system
+    // otherwise, the abstract coordinate system will be used where
+    // (0,0) is at the top left corner of the node bounding box
+    // (1,1) is at the bottom right corner of the node bounding box
+    userSpace: false,
+    stops: [
+        // offsets should be declared between 0 (start) and 1 (finish)
+        Stop(offset: 0, color: Color(val: 0xfcc07c)),
+        Stop(offset: 1, color: Color(val: 0xfc7600))])
+```
+
+This declaration may looks complex at the first sight. However, most of the time we don't need full declaration and can use another initializer. For example, we can update example above:
+
+```swift
+let fill = LinearGradient(degree: 90, from: Color(val: 0xfcc07c), to: Color(val: 0xfc7600))
+```
+
+Note that in Macaw all angles starts from 3 o'clock and increases clockwise. So 90 degrees equals to "from the top to the bottom" direction.
+
+<img src="https://www.dropbox.com/s/eh09r0gav0f0i8q/howto-coloring-0.png?dl=1" width="475">
+
+Let's update our button to use linear gradient instead of plain color:
+
 ```swift
 let shape = Shape(
     form: Rect(x: -100, y: -15, w: 200, h: 30).round(r: 5),
-    fill: LinearGradient(
-        y2: 1,
-        stops: [
-            Stop(offset: 0, color: Color(val: 0xfcc07c)),
-            Stop(offset: 1, color: Color(val: 0xfc7600))]),
+    fill: LinearGradient(degree: 90, from: Color(val: 0xfcc07c), to: Color(val: 0xfc7600)),
     stroke: Stroke(fill: Color(val: 0xff9e4f), width: 1))
 ```
 
