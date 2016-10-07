@@ -74,10 +74,10 @@ We just draw a simple rectangle, however Macaw has various geometry primitives y
 For example, let's change our example to use round rectangle:
 ```swift
 let shape = Shape(
-    fill: Color(val: 0xfcc07c),
     form: RoundRect(
         rect: Rect(x: 100, y: 75, w: 175, h: 30),
-        rx: 5, ry: 5))
+        rx: 5, ry: 5),
+    fill: Color(val: 0xfcc07c))
 ```
 
 <img src="https://www.dropbox.com/s/pz15oibsbqncbiv/howto-shape-2.png?dl=1" width="475">
