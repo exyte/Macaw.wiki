@@ -308,7 +308,7 @@ class MyView: MacawView {
             fill: Color.white, align: .mid, baseline: .mid,
             place: .move(dx: 15, dy: 0), opaque: false)
 
-        let image = Image(src: "opa.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
+        let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
 
         return Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 75))
     }
@@ -401,7 +401,7 @@ class MyView: MacawView {
             fill: Color.white, align: .mid, baseline: .mid,
             place: .move(dx: 15, dy: 0), opaque: false)
 
-        let image = Image(src: "opa.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
+        let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
 
         return Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 75))
     }
