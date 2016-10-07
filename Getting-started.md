@@ -172,7 +172,7 @@ class MyView: MacawView {
             form: Rect(x: -100, y: -15, w: 200, h: 30).round(r: 5),
             fill: Color(val: 0xff9e4f))
         let text = Text(
-            text: "Start",
+            text: "Show",
             font: Font(name: "Serif", size: 21),
             fill: Color.white,
             align: .mid,
