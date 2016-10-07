@@ -147,7 +147,7 @@ class MyView: MacawView {
             fill: Color(val: 0xff9e4f),
             place: .move(dx: 375 / 2, dy: 75))
         let text = Text(
-            text: "Start",
+            text: "Show",
             font: Font(name: "Serif", size: 21),
             fill: Color.white,
             align: .mid,
