@@ -216,7 +216,6 @@ In the Color class you may find other utilities to create it:
 ```swift
 let color3 = Color.rgb(r: 123, g: 17, b: 199)
 let color4 = Color.rgba(r: 46, g: 142, b: 17, a: 0.2)
-// etc.
 ```
 
 Also Macaw supports linear and radial gradients which you can use to fill/stroke your nodes. Every gradient needs direction and a set of colors with offset positions. Full gradient declaration looks as following:
