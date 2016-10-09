@@ -12,6 +12,7 @@ This tutorial explains core Macaw concepts and introduces its API. By the end of
     * [Image](#image)
   * [Coloring](#coloring)
   * [Events](#events)
+  * [Transform](#transform)
   * [Charts](#charts)
   * [Animation](#animation)
   * [SVG](#svg)
@@ -283,6 +284,10 @@ let text = Text(
     opaque: false)
 let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
 ```
+
+# Transform
+
+<img src="https://www.dropbox.com/s/jm58t88txmfnsaa/howto-transform-1.gif?dl=1" width="460">
 
 # Charts
 
