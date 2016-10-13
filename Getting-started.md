@@ -382,13 +382,21 @@ node.opacityVar.animate(to: 0)
 
 In this case animation will start as soon as possible to gradually hide the node during 1 second.
 
-Include `opacity: 0` to the bar, and then for every bar:
+You can think about animation as a combination of three major parts:
+* property you would like to animate
+* duration between animation start and finish. By default it's always 1 second.
+* function used to generate values for each animation step
+
+Macaw allows you to specify function directly, however usually it's easier to describe animation route as a combination of other 3 properties:
+* `from` - initial value which will be set to a property before start. By default, the current value will be used
+* `to` - final property value
+* `easing` - functions specify the rate of change of a property over time
+
+Now let's add animation to our chart. First, you need to include `opacity: 0` to each bar, so that our chart was invisible initially. Then in the bar loop we need to add handler for the "Show" button:
 
 ```swift
 _ = button.onTap.subscribe(onNext: { _ in bar.opacityVar.animate(to: 1.0) })
 ```
-
-That means 
 
 <img src="https://www.dropbox.com/s/g10jg010bs50cmt/howto-animation-0.gif?dl=1" width="460">
 
