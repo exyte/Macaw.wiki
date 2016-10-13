@@ -271,7 +271,7 @@ Once user click on the button it will change title color to maroon:
 
 Macaw is using very powerful [RxSwift](https://github.com/ReactiveX/RxSwift) framework to work with events.
 
-If you will run this example, you may found that events don't work when you click to the center of the button. That's because you actually clicking to the text which intercept shape events. We can handle this issue by adding same event handlers to text and image. However, the better solution would be to mark text and image as nodes which should not receive any events. This can be done by using 'opaque' property:
+If you will run this example, you may found that events don't work when you click to the center of the button. That's because you actually clicking to the text which intercept shape events. We can handle this issue by adding same event handlers to text and image. However, the better solution would be to mark text and image as nodes which should not receive any events. This can be done by using `opaque` property:
 
 ```swift
 let text = Text(
