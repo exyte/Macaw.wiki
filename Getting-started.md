@@ -374,7 +374,23 @@ private static func createBars(_ button: Node) -> Group {
 
 # Animation
 
-Animation is a process of changing scene properties in time.
+Animation is a process of changing scene properties in time. Every animatable property also have corresponding **variable** property in the same object which provides animation functions. For example, to animate `opacity` you can use `opacityVar` property, etc. The easiest way to animate a property is to use `animate` function:
+
+```swift
+node.opacityVar.animate(to: 0)
+```
+
+In this case animation will start as soon as possible to gradually hide the node during 1 second.
+
+Include `opacity: 0` to the bar, and then for every bar:
+
+```swift
+_ = button.onTap.subscribe(onNext: { _ in bar.opacityVar.animate(to: 1.0) })
+```
+
+That means 
+
+<img src="https://www.dropbox.com/s/g10jg010bs50cmt/howto-animation-0.gif?dl=1" width="460">
 
 Final scene:
 
