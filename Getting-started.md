@@ -275,13 +275,10 @@ If you will run this example, you may found that events don't work when you clic
 
 ```swift
 let text = Text(
-    text: "Show",
-    font: Font(name: "Serif", size: 21),
-    fill: Color.white,
-    align: .mid,
-    baseline: .mid,
-    place: .move(dx: 15, dy: 0),
-    opaque: false)
+    text: "Show", font: Font(name: "Serif", size: 21),
+    fill: Color.white, align: .mid, baseline: .mid,
+    place: .move(dx: 15, dy: 0), opaque: false)
+        
 let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
 ```
 
