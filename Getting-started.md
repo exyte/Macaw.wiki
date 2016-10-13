@@ -262,7 +262,7 @@ let shape = Shape(
 Events allow user to interact with a scene. With Macaw you can handle tap/rotate/pan or pinch event on any node. Let's include the following line of code to the end of our `init` method:
 
 ```swift
-_ = shape.onTap.subscribeNext { event in text.fill = Color.maroon }
+_ = shape.onTap.subscribe(onNext: { event in text.fill = Color.maroon })
 ```
 
 Once user click on the button it will change title color to maroon:
