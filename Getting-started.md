@@ -325,12 +325,12 @@ Now add axis for out chart:
 
 ```swift
 required init?(coder aDecoder: NSCoder) {
-    let button = ShapesExampleView.createButton()
-    let chart = ShapesExampleView.createChart(button.contents[0])
+    let button = MyView.createButton()
+    let chart = MyView.createChart(button.contents[0])
     super.init(node: Group(contents: [button, chart]), coder: aDecoder)
 }
 
-private static func createChart(button: Node) -> Group {
+private static func createChart(_ button: Node) -> Group {
     var items: [Node] = []
     for i in 1...6 {
         let y = 200 - Double(i) * 30.0
@@ -343,7 +343,7 @@ private static func createChart(button: Node) -> Group {
     return Group(contents: items, place: .move(dx: 50, dy: 200))
 }
 
-private static func createBars(button: Node) -> Group {
+private static func createBars(_ button: Node) -> Group {
     // leave it empty for now
     return Group()
 }
@@ -354,12 +354,12 @@ private static func createBars(button: Node) -> Group {
 Add bar chart:
 
 ```swift
-static let data : [Double] = [101, 142, 66, 178, 92]    
+static let data: [Double] = [101, 142, 66, 178, 92]    
 static let palette = [0xf08c00, 0xbf1a04, 0xffd505, 0x8fcc16, 0xd1aae3].map { val in Color(val: val)}
 
-private static func createBars(button: Node) -> Group {
+private static func createBars(_ button: Node) -> Group {
     var items: [Node] = []
-    for (i, item) in data.enumerate() {
+    for (i, item) in data.enumerated() {
         let bar = Shape(
             form: Rect(x: Double(i) * 50 + 25, y: 0, w: 30, h: item),
             fill: LinearGradient(degree: 90, from: palette[i], to: palette[i].with(a: 0.3)),
