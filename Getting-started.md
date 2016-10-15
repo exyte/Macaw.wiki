@@ -392,13 +392,21 @@ Macaw allows you to specify function directly, however usually it's easier to de
 * `to` - final property value
 * `easing` - functions specify the rate of change of a property over time
 
-Now let's add animation to our chart. First, you need to include `opacity: 0` to each bar, so that our chart was invisible initially. Then in the bar loop we need to add handler for the "Show" button:
+**TODO**: more details on easing.
+
+**TODO**: delay, repeatCount, etc.
+
+Let's add animation to our chart. First, you need to include `opacity: 0` to the initializer of each bar, so that our chart was invisible initially. Then in the bar loop we need to add following handler to the "Show" button:
 
 ```swift
 _ = button.onTap.subscribe(onNext: { _ in bar.opacityVar.animate(to: 1.0) })
 ```
 
+Now we can click on our button and see this:
+
 <img src="https://www.dropbox.com/s/g10jg010bs50cmt/howto-animation-0.gif?dl=1" width="460">
+
+That's so simple and looks pretty nice! Let's try to use different effect: instead of appearance with opacity, it would be great if bars can grow from the x axis. To implement this we can try to use following trick: scale bar by y axis to zero and on click scale it back to the original state.
 
 Final scene:
 
