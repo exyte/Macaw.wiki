@@ -269,7 +269,7 @@ Once user click on the button it will change title color to maroon:
 
 <img src="https://www.dropbox.com/s/ugoir6s2t2auunp/howto-events-1.png?dl=1" width="475">
 
-Macaw is using very powerful [RxSwift](https://github.com/ReactiveX/RxSwift) framework to work with events.
+Macaw is using very powerful [RxSwift](https://github.com/ReactiveX/RxSwift) framework to work with events. **TODO**: provide brief RxSwift overview.
 
 If you will run this example, you may found that events don't work when you click to the center of the button. That's because you actually clicking to the text which intercept shape events. We can handle this issue by adding same event handlers to text and image. However, the better solution would be to mark text and image as nodes which should not receive any events. This can be done by using `opaque` property:
 
