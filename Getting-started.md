@@ -406,7 +406,49 @@ Now we can click on our button and see this:
 
 <img src="https://www.dropbox.com/s/g10jg010bs50cmt/howto-animation-0.gif?dl=1" width="460">
 
-That's so simple and looks pretty nice! Let's try to use different effect: instead of appearance with opacity, it would be great if bars can grow from the x axis. To implement this we can try to use following trick: scale bar by y axis to zero and on click scale it back to the original state.
+That's so simple and looks pretty nice! Let's try to use different effect: instead of appearance with opacity, it would be great if bars can grow right from the x axis. To implement this we can try to use following trick: scale bar by y axis to zero and on click scale it back to the original state:
+
+```swift
+let bar = Shape(
+    form: Rect(x: Double(i) * 50 + 25, y: 0, w: 30, h: item),
+    fill: LinearGradient(degree: 90, from: palette[i], to: palette[i].with(a: 0.3)),
+    // scale y axis to 0 initially
+    place: .scale(sx: 1, sy: 0))
+items.append(bar)
+_ = button.onTap.subscribe(onNext: { _ in
+    // animate to the original state
+    bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]))
+})
+```
+
+**TODO**: show current effect.
+
+Finally let's show bars with different delays. This can be achieved by using `delay` parameter:
+
+```swift
+bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1)
+```
+
+<img src="https://www.dropbox.com/s/766wpt4tx6bf0ph/howto-animation-1.gif?dl=1" width="460">
+
+Animation creation can be a time-consuming task especially when you're trying to animate a lot of objects at once. For such cases it makes sense to create animation before playing it. To allow this scenario, Macaw provides `animation` method which creates animation and allows to start it later.
+
+This approach can be implementing with the following code:
+
+```swift
+var animations: [Animation] = []
+for (i, item) in data.enumerated() {
+    let bar = Shape(
+        form: Rect(x: Double(i) * 50 + 25, y: 0, w: 30, h: item),
+        fill: LinearGradient(degree: 90, from: palette[i], to: palette[i].with(a: 0.3)),
+        place: .scale(sx: 1, sy: 0))
+    items.append(bar)
+    animations.append(bar.placeVar.animation(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1))
+}
+_ = button.onTap.subscribe(onNext: { _ in
+    for animation in animations { animation.play() }
+})
+```
 
 Final scene:
 
@@ -471,8 +513,6 @@ class MyView: MacawView {
 
 }
 ```
-
-<img src="https://www.dropbox.com/s/766wpt4tx6bf0ph/howto-animation-1.gif?dl=1" width="460">
 
 # SVG
 
