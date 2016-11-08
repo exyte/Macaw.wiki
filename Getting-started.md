@@ -448,7 +448,7 @@ for (i, item) in data.enumerated() {
 _ = button.onTap.subscribe(onNext: { _ in animations.combine().play() })
 ```
 
-**TODO**: need a link to the full source code
+Check out [full source code](https://github.com/exyte/Macaw-Examples/blob/master/GettingStarted/UI/Main/MyView.swift).
 
 # SVG
 
