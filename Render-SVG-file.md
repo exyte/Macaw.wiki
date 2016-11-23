@@ -10,6 +10,8 @@ The simplest way to render SVG file is to use `SVGView`.
 * Select `SVGView` class as a view class
 * Specify SVG file name to render
 
+`SVGView` class is available since `v0.8.0`. For lower versions you could use [SVGParser](https://github.com/exyte/Macaw/blob/master/Source/svg/SVGParser.swift) directly.
+
 _XCode screenshot + simulator_
 
 ## Content Mode
