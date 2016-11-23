@@ -15,6 +15,6 @@ _XCode screenshot + simulator_
 
 ## Content Mode
 
-SVG is a powerful format that gives you an ability to build resizable graphics for different screens. To be ready for different screen sizes SVGView supports different content mods (such as 'Scale To Fill', 'Aspect Fit', 'Aspect Fill' etc). The content mode option is responsible for the visible area of the SVG image. Next picture describes different content mods for the same SVG file.
+SVG is a powerful format that gives you an ability to build resizable graphics for different screens. To be ready for different screen sizes SVGView supports default content mods such as 'Scale To Fill', 'Aspect Fit', 'Aspect Fill' etc. The content mode option is responsible for the visible area of the SVG image. Next picture describes different content mods for the same SVG file.
 
 _ipad simulator screenshot with different content mods_
