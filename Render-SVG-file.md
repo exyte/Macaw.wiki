@@ -1,10 +1,10 @@
-This tutorial shows how you can render SVG file with the Macaw library without writing any line of code.
+This tutorial shows how to render SVG file with the Macaw library with zero lines of code.
 
 _simulator screenshot_
 
 ## SVGView
 
-The simplest way to render SVG file is to use `SVGView` that is a part of the Macaw library.
+The simplest way to render SVG file is to use `SVGView`.
 
 * Drop `View` from 'Object Library'
 * Select `SVGView` class as a view class
@@ -14,6 +14,6 @@ _XCode screenshot + simulator_
 
 ## Content Mode
 
-SVG is a powerful format that gives you an ability to build resizable graphics for different screens. To be ready for different screen sizes SVGView supports default content mods such as 'Scale To Fill', 'Aspect Fit', 'Aspect Fill' etc. The content mode option is responsible for the visible area of the SVG image. Next picture describes different content mods for the same SVG file.
+SVGView supports all default [content mods](https://developer.apple.com/reference/uikit/uiview/1622619-contentmode).
 
 _ipad simulator screenshot with different content mods_
