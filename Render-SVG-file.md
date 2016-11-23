@@ -1,5 +1,5 @@
 # Render SVG file with Macaw
-This tutorial shows how you can easily render SVG file with the Macaw library.
+This tutorial shows how you can render SVG file with the Macaw library without writing any line of code.
 
 _simulator screenshot_
 
