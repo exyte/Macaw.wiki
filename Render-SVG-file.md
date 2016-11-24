@@ -18,4 +18,4 @@ _XCode screenshot + simulator_
 
 SVGView supports all default [content mods](https://developer.apple.com/reference/uikit/uiview/1622619-contentmode).
 
-_ipad simulator screenshot with different content mods_
+<img src="https://4.downloader.disk.yandex.ru/disk/8ab0384adb7a64f4ca89f082369bd39083b0e8530bba3108e8e08ffb1fc2d125/5836c0e5/cr0wZTBcQkIUhioxV_24zweRUBKxL7Q3XN6QQUjEddHz2Fi3QlIdzQjjaSb_pqqC14sSmrCdzM6cRTJo3i09EA%3D%3D?uid=0&filename=contentMode.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&fsize=172486&hid=c91a59e27afb9f760de1500b9e812df6&media_type=image&tknv=v2&etag=ceed3778736ed1a6851824c4aee2386c" width="800">
