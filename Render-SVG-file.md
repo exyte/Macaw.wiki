@@ -12,7 +12,7 @@ The simplest way to render SVG file is to use `SVGView`.
 
 `SVGView` class is available since `v0.8.0`. For lower versions you could use [SVGParser](https://github.com/exyte/Macaw/blob/master/Source/svg/SVGParser.swift) directly.
 
-_XCode screenshot + simulator_
+<img src="https://4.downloader.disk.yandex.ru/disk/6bd84278dba70ccf5e9d5165ecdebaec4f56042eee905d596ca50ac303014262/5836d50c/cr0wZTBcQkIUhioxV_24zwdp_TE-A3GoRYv4tb4SQakgUhhdvYD2PJA2uUrpoURZM9KmEbNp2CFDBIIxy7sIKw%3D%3D?uid=0&filename=xcode.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&fsize=339739&hid=ef2be52844bef66c5e90b66289c3baef&media_type=image&tknv=v2&etag=5e740b92a9f2af0b7c077af92136968c" width="600">
 
 ## Content Mode
 
