@@ -1,4 +1,4 @@
-This tutorial shows how to render SVG file with the Macaw library with zero lines of code.
+This tutorial shows how to render SVG file in iOS with the Macaw library with zero lines of code.
 
 <img src="https://2.downloader.disk.yandex.ru/disk/258b9409334e414f248f3d985187f1caf8a1815051226d9ba6f8637fc23ecd21/5836d441/cr0wZTBcQkIUhioxV_24z51KwbiAz5HeA2hLxkGpYoJShhFw4Cyl0lxzhnjQpjhZGtze4GDOHC9K6HAkQ6m2pA%3D%3D?uid=0&filename=tiger.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&fsize=214148&hid=0a1defa647c9c4e2118c9766c7111951&media_type=image&tknv=v2&etag=3210d090461118fd62a57b09a5b11645" width="600">
 
