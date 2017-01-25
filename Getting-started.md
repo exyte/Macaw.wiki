@@ -34,7 +34,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/o4xe3eezk4zv901/macaw-readme-001.png?dl=1" width="475">
+<img src="https://www.dropbox.com/s/o4xe3eezk4zv901/macaw-readme-001.png?dl=1" width="475" height="204">
 
 # Scene
 
@@ -62,7 +62,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/nofv63qzmoqdnus/howto-shape-1.png?dl=1" width="475">
+<img src="https://www.dropbox.com/s/nofv63qzmoqdnus/howto-shape-1.png?dl=1" width="475" height="221">
 
 Macaw is using [Cocoa coordinate system](https://developer.apple.com/library/content/documentation/General/Conceptual/Devpedia-CocoaApp/CoordinateSystem.html). For instance, in the example above we draw a rectangle at `x=100` and `width=175` which horizontally center it on the iPhone 6/6S screen. To support various screen sizes you have two options:
 * use fixed size for your view and align it on a device using Cocoa layout manager
@@ -70,7 +70,7 @@ Macaw is using [Cocoa coordinate system](https://developer.apple.com/library/con
 
 We just draw a simple rectangle, however Macaw has various geometry primitives you can use:
 
-<img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487">
+<img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487" height="497">
 
 For example, let's change our example to use round rectangle:
 ```swift
@@ -81,7 +81,7 @@ let shape = Shape(
     fill: Color(val: 0xfcc07c))
 ```
 
-<img src="https://www.dropbox.com/s/pz15oibsbqncbiv/howto-shape-2.png?dl=1" width="475">
+<img src="https://www.dropbox.com/s/pz15oibsbqncbiv/howto-shape-2.png?dl=1" width="475" height="190">
 
 Macaw allows to use declarative style for scene definition as well as functional style. For example, that's how the code above will look like in the functional style:
 
@@ -114,7 +114,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/cke4jtyi5k1tdx0/howto-text-1.png?dl=1" width="475">
+<img src="https://www.dropbox.com/s/cke4jtyi5k1tdx0/howto-text-1.png?dl=1" width="475" height="158">
 
 As you may notice, Text doesn't have specific position like Shape. That's because every node has property `place` which allows to arrange node on a scene relative to its parent, and even rotate and/or scale it. We'll discuss this property in details below, but for now we can use it in the following way:
 
@@ -122,7 +122,7 @@ As you may notice, Text doesn't have specific position like Shape. That's becaus
 text.place = .move(dx: 100, dy: 75)
 ```
 
-<img src="https://www.dropbox.com/s/8lpbfkoq722ol03/howto-text-2.png?dl=1" width="475">
+<img src="https://www.dropbox.com/s/8lpbfkoq722ol03/howto-text-2.png?dl=1" width="475" height="222">
 
 By default, text is placed relative to its top left corner. To center text horizontally we can use `align` property:
 
