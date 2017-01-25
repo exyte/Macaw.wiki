@@ -1,9 +1,9 @@
 ## Unreleased
 * Get rid of RxSwift dependency. This library was too complicated for our modest needs. Check out [new events API](Getting-started#events) (even simpler now).
 * Various SVG parser improvements
-* [#62](../issues/62): Implemented [content animation](../Content-animation)
-* [#67](../issues/67): Introduced [SVGView](../Render-SVG-file#svgview)
-* [#68](../issues/68): Improved [SVGParser.parse API](../Getting-started#svg)
+* [#62](../issues/62): Implemented [content animation](Content-animation)
+* [#67](../issues/67): Introduced [SVGView](Render-SVG-file#svgview)
+* [#68](../issues/68): Improved [SVGParser.parse API](Getting-started#svg)
 * [#76](../issues/76): Implemented event bubbling
 * [#81](../issues/81): Added `Animation.cycle` method with no arguments for infinite animation
 * [#82](../issues/82): Fixed `Animation.autoreversed` issues
