@@ -1,19 +1,18 @@
 ## Unreleased
-* Remove RxSwift dependency. Need more details.
-* Content animation. Need more details.
-* [#83](../issues/83): Scaling svg using animate makes the svg blurry
-* [#81](../issues/81): Add Animation.cycle method with no arguments for infinite animation
-* [#82](../issues/82): Animation.autoreversed() doesn't work correctly
+* Get rid of RxSwift dependency. This library was too complicated for our modest needs. Check out [new events API](../Getting-started#events) (even simpler now).
+* Various SVG parser improvements
+* [#62](../issues/62): Implemented [content animation](../Content-animation)
+* [#67](../issues/67): Introduced [SVGView](../Render-SVG-file#svgview)
+* [#68](../issues/68): Improved [SVGParser.parse API](../Getting-started#svg)
 * [#76](../issues/76): Implemented event bubbling
-* [#77](../issues/77): Speed up SVG parsing
-* [#80](../issues/80): Add easing example page
-* [#53](../issues/53): Calculate text bounds for all baselines
-* [#75](../issues/75): How can I scale the SVGView?
-* [#68](../issues/68): Change SVGParser.parse signature
-* [#69](../issues/69): SVGView size and content bug
-* [#72](../issues/72): Load an svg file and render it onto a UIView
-* [#62](../issues/62): Add ability to animate Group properties
-* [#67](../issues/67): SVGView
+* [#81](../issues/81): Added `Animation.cycle` method with no arguments for infinite animation
+* [#82](../issues/82): Fixed `Animation.autoreversed` issues
+* [#53](../issues/53): Improved text bounds calculation for all baselines
+* [#83](../issues/83): Avoided SVG blurring when scaled through animation
+* [#80](../issues/80): Added easing example page
+* [#77](../issues/77): Speeded up SVG parsing
+* [#69](../issues/69): Fixed SVGView size and content bug
+* [#72](../issues/72): Fixed few SVG parser issues
 
 ## 0.8.0 (27 Jan 2017)
 
