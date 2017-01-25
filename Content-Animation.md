@@ -1,0 +1,1 @@
+In this article we'll explain how to use content animation.
