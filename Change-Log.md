@@ -1,5 +1,5 @@
 ## Unreleased
-* Get rid of RxSwift dependency. This library was too complicated for our modest needs. Check out [new events API](../Getting-started#events) (even simpler now).
+* Get rid of RxSwift dependency. This library was too complicated for our modest needs. Check out [new events API](Getting-started#events) (even simpler now).
 * Various SVG parser improvements
 * [#62](../issues/62): Implemented [content animation](../Content-animation)
 * [#67](../issues/67): Introduced [SVGView](../Render-SVG-file#svgview)
