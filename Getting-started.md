@@ -262,7 +262,7 @@ let shape = Shape(
 Events allow user to interact with a scene. With Macaw you can handle tap/rotate/pan or pinch event on any node. Let's include the following line of code to the end of our `init` method:
 
 ```swift
-_ = shape.onTap.subscribe(onNext: { event in text.fill = Color.maroon })
+shape.onTap { event in text.fill = Color.maroon }
 ```
 
 Once user click on the button it will change title color to maroon:
@@ -399,7 +399,7 @@ Macaw allows you to specify function directly, however usually it's easier to de
 Let's add animation to our chart. First, you need to include `opacity: 0` to the initializer of each bar, so that our chart was invisible initially. Then in the bar loop we need to add following handler to the "Show" button:
 
 ```swift
-_ = button.onTap.subscribe(onNext: { _ in bar.opacityVar.animate(to: 1.0) })
+button.onTap { _ in bar.opacityVar.animate(to: 1.0) }
 ```
 
 Now we can click on our button and see this:
@@ -415,10 +415,10 @@ let bar = Shape(
     // scale y axis to 0 initially
     place: .scale(sx: 1, sy: 0))
 items.append(bar)
-_ = button.onTap.subscribe(onNext: { _ in
+button.onTap { _ in
     // animate to the original state
     bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]))
-})
+}
 ```
 
 **TODO**: show current effect.
@@ -445,7 +445,7 @@ for (i, item) in data.enumerated() {
     items.append(bar)
     animations.append(bar.placeVar.animation(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1))
 }
-_ = button.onTap.subscribe(onNext: { _ in animations.combine().play() })
+button.onTap { _ in animations.combine().play() }
 ```
 
 Check out [full source code](https://github.com/exyte/Macaw-Examples/blob/master/GettingStarted/UI/Main/MyView.swift).
@@ -457,7 +457,7 @@ Macaw has built in SVG support. You can use `SVGParser.parse` method to read SVG
 ```swift
 class SVGTigerView: MacawView {
     required init?(coder aDecoder: NSCoder) {
-        super.init(node: SVGParser.parse(path: "tiger"), coder: aDecoder)
+        super.init(node: try! SVGParser.parse(path: "tiger"), coder: aDecoder)
     }
 }
 ```
