@@ -1,4 +1,7 @@
 ## Unreleased
+* Morphing animation
+
+## 0.8.0 (27 Jan 2017)
 * Get rid of RxSwift dependency. This library was too complicated for our modest needs. Check out [new events API](Getting-started#events) (even simpler now).
 * Various SVG parser improvements
 * [#62](../issues/62): Implemented [content animation](Content-animation)
@@ -13,8 +16,6 @@
 * [#77](../issues/77): Speeded up SVG parsing
 * [#69](../issues/69): Fixed SVGView size and content bug
 * [#72](../issues/72): Fixed few SVG parser issues
-
-## 0.8.0 (27 Jan 2017)
 
 ## 0.7.0 (19 Oct 2016)
 * Public release
