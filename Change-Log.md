@@ -1,5 +1,20 @@
 ## Unreleased
+
+## 0.8.1 (16 Mar 2017)
 * Morphing animation
+* Translate SVG id attribute to Node.tag
+* [#103](../issues/103): Touch API proposal
+* [#104](../issues/104): Few issues with Touch events
+* [#94](../issues/94): Add TouchEvent enhancement
+* [#98](../issues/98): Can't rerun content animation bug
+* [#102](../issues/102): Can't stop animation with delay bug
+* [#100](../issues/100): Invalid line position after stopping animation bug
+* [#99](../issues/99): OnComplete callback called on looped animation bug
+* [#96](../issues/96): Blinking content animation bug
+* [#97](../issues/97): Can't stop content animation bug
+* [#95](../issues/95): After changing group content tap handle stopped working bug
+* [#92](../issues/92): Easing.easeOut doesn't work correctly in content animation
+* [#93](../issues/93): Can't clear group content bug
 
 ## 0.8.0 (27 Jan 2017)
 * Get rid of RxSwift dependency. This library was too complicated for our modest needs. Check out [new events API](Getting-started#events) (even simpler now).
