@@ -16,6 +16,6 @@ The simplest way to render SVG file is to use `SVGView`.
 
 ## Content Mode
 
-SVGView supports all default [content mods](https://developer.apple.com/reference/uikit/uiview/1622619-contentmode).
+SVGView supports all default [content modes](https://developer.apple.com/reference/uikit/uiview/1622619-contentmode).
 
 <img src="https://www.dropbox.com/s/sc79lr7j3d7n74b/contentMode.png?dl=1" width="800">
