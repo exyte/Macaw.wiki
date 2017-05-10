@@ -4,4 +4,6 @@
 
 [[Content animation]]
 
+[[Morphing animation]]
+
 [[Change Log]]
