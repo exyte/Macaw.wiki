@@ -1,5 +1,20 @@
 ## Unreleased
 
+## 0.8.2 (10 May 2017)
+* API extensions:
+* * `Animation.state() -> AnimationState`
+* * `Node.nodeBy(tag: String) -> Node?`
+* * `Node.nodesBy(tag: String) -> [Node]`
+* Fixed various memory leaks
+* Fixed morphing cycle animation
+* [#74](../issues/74): Improved linear gradient parsing
+* [#110](../issues/110): Fixed Swift 3 Warnings
+* [#120](../issues/120): Avoided stroke around shape during morphing animation
+* [#119](../issues/119): Fixed image rotation
+* [#115](../issues/115): Added touch events support for text nodes
+* [#114](../issues/114): Fixed Polyline animation
+* [#109](../issues/109): Corrected MacawView deinit
+
 ## 0.8.1 (16 Mar 2017)
 * Morphing animation
 * Translate SVG id attribute to Node.tag
