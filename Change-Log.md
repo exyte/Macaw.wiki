@@ -1,4 +1,4 @@
-## 0.8.2 (10 May 2017)
+## 0.8.2 (5 May 2017)
 * API extensions:
 * * `Animation.state() -> AnimationState`
 * * `Node.nodeBy(tag: String) -> Node?`
