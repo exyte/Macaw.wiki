@@ -1,5 +1,3 @@
-## Unreleased
-
 ## 0.8.2 (10 May 2017)
 * API extensions:
 * * `Animation.state() -> AnimationState`
