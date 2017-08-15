@@ -1,6 +1,6 @@
 This tutorial explains core Macaw concepts and introduces its API. By the end of the tutorial, we'll create simple application with animated bar chart.
 
-<img src="https://www.dropbox.com/s/766wpt4tx6bf0ph/howto-animation-1.gif?dl=1" width="460" height="502">
+<img src="http://i.imgur.com/mqXfTwR.gif" width="460" height="502">
 
 # Table of contents
 
@@ -34,7 +34,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/o4xe3eezk4zv901/macaw-readme-001.png?dl=1" width="475" height="204">
+<img src="http://i.imgur.com/OOlFTjo.png" width="475" height="204">
 
 # Scene
 
@@ -62,7 +62,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/nofv63qzmoqdnus/howto-shape-1.png?dl=1" width="475" height="221">
+<img src="http://i.imgur.com/3XbE7Xe.png" width="475" height="221">
 
 Macaw is using [Cocoa coordinate system](https://developer.apple.com/library/content/documentation/General/Conceptual/Devpedia-CocoaApp/CoordinateSystem.html). For instance, in the example above we draw a rectangle at `x=100` and `width=175` which horizontally center it on the iPhone 6/6S screen. To support various screen sizes you have two options:
 * use fixed size for your view and align it on a device using Cocoa layout manager
@@ -70,7 +70,7 @@ Macaw is using [Cocoa coordinate system](https://developer.apple.com/library/con
 
 We just draw a simple rectangle, however Macaw has various geometry primitives you can use:
 
-<img src="https://www.dropbox.com/s/k75wmf11e9rp4hx/macaw-howto-003.png?dl=1" width="487" height="497">
+<img src="http://i.imgur.com/rdtn6NS.png" width="487" height="497">
 
 For example, let's change our example to use round rectangle:
 ```swift
@@ -81,7 +81,7 @@ let shape = Shape(
     fill: Color(val: 0xfcc07c))
 ```
 
-<img src="https://www.dropbox.com/s/pz15oibsbqncbiv/howto-shape-2.png?dl=1" width="475" height="190">
+<img src="http://i.imgur.com/cX5Ukks.png" width="475" height="190">
 
 Macaw allows to use declarative style for scene definition as well as functional style. For example, that's how the code above will look like in the functional style:
 
@@ -114,7 +114,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/cke4jtyi5k1tdx0/howto-text-1.png?dl=1" width="475" height="158">
+<img src="http://i.imgur.com/yTiAG63.png" width="475" height="158">
 
 As you may notice, Text doesn't have specific position like Shape. That's because every node has property `place` which allows to arrange node on a scene relative to its parent, and even rotate and/or scale it. We'll discuss this property in details below, but for now we can use it in the following way:
 
@@ -122,7 +122,7 @@ As you may notice, Text doesn't have specific position like Shape. That's becaus
 text.place = .move(dx: 100, dy: 75)
 ```
 
-<img src="https://www.dropbox.com/s/8lpbfkoq722ol03/howto-text-2.png?dl=1" width="475" height="222">
+<img src="http://i.imgur.com/AI67d7E.png" width="475" height="222">
 
 By default, text is placed relative to its top left corner. To center text horizontally we can use `align` property:
 
@@ -131,7 +131,7 @@ text.place = .move(dx: 375 / 2, dy: 75)
 text.align = .mid
 ```
 
-<img src="https://www.dropbox.com/s/udb59c9zr4pc5pr/howto-text-3.png?dl=1" width="475" height="222">
+<img src="http://i.imgur.com/kJp9JPn.png" width="475" height="222">
 
 We can also you `baseline` property to align text vertically.
 
@@ -161,7 +161,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/irmixfytmqk1x6e/howto-group-1.png?dl=1" width="475" height="158">
+<img src="http://i.imgur.com/isxDcoi.png" width="475" height="158">
 
 Note that we align text and choose shape form so that center of each node was in the (0,0) point, and then we move each node to the center of the screen. Actually, we don't need to move each node in the group, because we can move the group itself. Let's update our code a little bit:
 
@@ -199,7 +199,7 @@ let image = Image(src: "charts.png", w: 30, place: .move(dx: -55, dy: -15))
 let group = Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 75))
 ```
 
-<img src="https://www.dropbox.com/s/sha0k61e1iyjoxh/howto-image-1.png?dl=1" width="475" height="158">
+<img src="http://i.imgur.com/OjPFYix.png" width="475" height="158">
 
 If width and height are not specified then original image size will be used. If only width or only height specified, then another parameter will be calculated to keep proportion.
 
@@ -244,7 +244,7 @@ let fill = LinearGradient(degree: 90, from: Color(val: 0xfcc07c), to: Color(val:
 
 Note that in Macaw all angles starts from 3 o'clock and increases clockwise. So 90 degrees equals to "from the top to the bottom" direction.
 
-<img src="https://www.dropbox.com/s/eh09r0gav0f0i8q/howto-coloring-0.png?dl=1" width="475" height="380">
+<img src="http://i.imgur.com/CayiwNd.png" width="475" height="380">
 
 Let's update our button to use linear gradient instead of plain color:
 
@@ -255,7 +255,7 @@ let shape = Shape(
     stroke: Stroke(fill: Color(val: 0xff9e4f), width: 1))
 ```
 
-<img src="https://www.dropbox.com/s/4tm1vdgvtcyfk28/howto-coloring-1.png?dl=1" width="475" height="158">
+<img src="http://i.imgur.com/rUV2lEW.png" width="475" height="158">
 
 # Events
 
@@ -267,7 +267,7 @@ shape.onTap { event in text.fill = Color.maroon }
 
 Once user click on the button it will change title color to maroon:
 
-<img src="https://www.dropbox.com/s/ugoir6s2t2auunp/howto-events-1.png?dl=1" width="475" height="158">
+<img src="http://i.imgur.com/T6hJdjq.png" width="475" height="158">
 
 Macaw is using very powerful [RxSwift](https://github.com/ReactiveX/RxSwift) framework to work with events. **TODO**: provide brief RxSwift overview.
 
@@ -286,7 +286,7 @@ let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaq
 
 As we saw earlier, you can use `place` property to move a node on a scene. Actually, `place` is an affine transformation matrix used to map points in one coordinate system to another. `Transform` class used by Macaw is quite similar to the [CGAffineTransform](https://developer.apple.com/reference/coregraphics/1666405-cgaffinetransform) from the Core Graphics, so we will skip detailed examples in this tutorial.
 
-<img src="https://www.dropbox.com/s/jm58t88txmfnsaa/howto-transform-1.gif?dl=1" width="460" height="473">
+<img src="http://i.imgur.com/wgxSHBj.gif" width="460" height="473">
 
 # Charts
 
@@ -319,7 +319,7 @@ class MyView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/4tm1vdgvtcyfk28/howto-coloring-1.png?dl=1" width="475" height="158">
+<img src="http://i.imgur.com/wuz0JT6.png" width="475" height="158">
 
 Now add axis for out chart:
 
@@ -349,7 +349,7 @@ private static func createBars(_ button: Node) -> Group {
 }
 ```
 
-<img src="https://www.dropbox.com/s/ypf0h6orgix7nzh/howto-charts-1.png?dl=1" width="475" height="538">
+<img src="http://i.imgur.com/jTQFa4H.png" width="475" height="538">
 
 Add bar chart:
 
@@ -370,7 +370,7 @@ private static func createBars(_ button: Node) -> Group {
 }
 ```
 
-<img src="https://www.dropbox.com/s/8eggw4lki1mg7ph/howto-charts-2.png?dl=1" width="475" height="538">
+<img src="http://i.imgur.com/pzrTE77.png" width="475" height="538">
 
 # Animation
 
@@ -404,7 +404,7 @@ button.onTap { _ in bar.opacityVar.animate(to: 1.0) }
 
 Now we can click on our button and see this:
 
-<img src="https://www.dropbox.com/s/g10jg010bs50cmt/howto-animation-0.gif?dl=1" width="460" height="507">
+<img src="http://i.imgur.com/itaedJy.gif" width="460" height="507">
 
 That's so simple and looks pretty nice! Let's try to use different effect: instead of appearance with opacity, it would be great if bars can grow right from the x axis. To implement this we can try to use following trick: scale bar by y axis to zero and on click scale it back to the original state:
 
@@ -429,7 +429,7 @@ Finally let's show bars with different delays. This can be achieved by using `de
 bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1)
 ```
 
-<img src="https://www.dropbox.com/s/766wpt4tx6bf0ph/howto-animation-1.gif?dl=1" width="460" height="502">
+<img src="http://i.imgur.com/mqXfTwR.gif" width="460" height="502">
 
 Sometimes it useful to create animation once and then play/stop it based on a user event. To allow this scenario, Macaw provides `animation` method which creates animation and allows to manage it later.
 
@@ -462,4 +462,4 @@ class SVGTigerView: MacawView {
 }
 ```
 
-<img src="https://www.dropbox.com/s/p84o7komopmb2yn/macaw-howto-004.png?dl=1" width="487" height="758">
+<img src="http://i.imgur.com/7r1PTvE.png" width="487" height="758">
