@@ -1,6 +1,6 @@
 This tutorial shows how to render SVG file in iOS with the Macaw library with zero lines of code.
 
-<img src="https://www.dropbox.com/s/x9ksjev5vjl4543/tiger.png?dl=1" width="600">
+<img src="http://i.imgur.com/DeC5j2H.png" width="600">
 
 ## SVGView
 
@@ -12,7 +12,7 @@ The simplest way to render SVG file is to use `SVGView`.
 
 `SVGView` class is available since `v0.8.0`. For lower versions you could use [SVGParser](https://github.com/exyte/Macaw/blob/master/Source/svg/SVGParser.swift) directly.
 
-<img src="https://www.dropbox.com/s/hfhhfzu4a0q4kuk/xcode.png?dl=1" width="600">
+<img src="http://i.imgur.com/vscQ7y4.png" width="600">
 
 ## Content Mode
 
