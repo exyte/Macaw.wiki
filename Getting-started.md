@@ -282,7 +282,7 @@ let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaq
 
 # Transform
 
-As we saw earlier, you can use `place` property to move a node on a scene. Actually, `place` is an affine transformation matrix used to map points in one coordinate system to another. `Transform` class used by Macaw is quite similar to the [CGAffineTransform](https://developer.apple.com/reference/coregraphics/1666405-cgaffinetransform) from the Core Graphics, so we will skip detailed examples in this tutorial.
+As we saw earlier, you can use `place` property to move a node on a scene. Actually, `place` is an affine transformation matrix used to map points in one coordinate system to another. `Transform` class used by Macaw is quite similar to the [CGAffineTransform](https://developer.apple.com/documentation/coregraphics/cgaffinetransform) from the Core Graphics, so we will skip detailed examples in this tutorial.
 
 <img src="http://i.imgur.com/wgxSHBj.gif" width="460" height="473">
 
