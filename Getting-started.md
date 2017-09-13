@@ -461,3 +461,10 @@ class SVGTigerView: MacawView {
 ```
 
 <img src="http://i.imgur.com/7r1PTvE.png" width="487" height="758">
+
+You can also serialize Macaw nodes into an SVG document with `SVGSerializer.serialize` method and further manipulate with the returned `String` to print it out or write to a file for example.
+
+```swift
+let node = try! SVGParser.parse(path: "tiger")
+print(SVGSerializer.serialize(node: node))
+```
