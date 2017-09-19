@@ -1,3 +1,20 @@
+## 0.9.0 (Unreleased)
+* Swift 4 Support
+
+## 0.8.3 (14 September 2017)
+* [#107](../issues/107): Added OSX Support
+* [#112](../issues/112): Added ability to serialize `Node` to SVG
+* [#127](../issues/112): Allowed to create an `Image` from `UIImage`
+* [#48](../issues/48): Implemented utils for `Node` center rotation transform generation
+* [#147](../issues/147): Fixed slow/choppy animation
+* [#141](../issues/141): Fixed sequence of morphing animations
+* [#136](../issues/136): Fixed issues with polygon animation 
+* [#133](../issues/133): Fixed rotate animation when Node has translation 
+* [#121](../issues/121): Fixed MacawView redrawing issue
+* [#118](../issues/118): Avoided scaling during rotate animation
+* [#111](../issues/111): Fixed ScaleAspectFit for non square SVG's
+* [#90](../issues/90): Fixed Macaw.xcodeproj warnings
+
 ## 0.8.2 (5 May 2017)
 * API extensions:
 * * `Animation.state() -> AnimationState`
