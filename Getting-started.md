@@ -236,7 +236,7 @@ let fill = LinearGradient(
         Stop(offset: 1, color: Color(val: 0xfc7600))])
 ```
 
-This declaration may looks complex at the first sight. However, most of the time we don't need full declaration and can use another initializer. For example, we can update example above:
+This declaration may look complex at the first sight. However, most of the time we don't need full declaration and can use another initializer. For example, we can update example above:
 
 ```swift
 let fill = LinearGradient(degree: 90, from: Color(val: 0xfcc07c), to: Color(val: 0xfc7600))
