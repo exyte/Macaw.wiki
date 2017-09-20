@@ -394,7 +394,7 @@ Macaw allows you to specify function directly, however usually it's easier to de
 
 **TODO**: delay, repeatCount, etc.
 
-Let's add animation to our chart. First, you need to include `opacity: 0` to the initializer of each bar, so that our chart was invisible initially. Then in the bar loop we need to add following handler to the "Show" button:
+Let's add animation to our chart. First, you need to include `opacity: 0` to the initializer of each bar, so that our chart is initially invisible. Then in the bar loop we need to add following handler to the "Show" button:
 
 ```swift
 button.onTap { _ in bar.opacityVar.animate(to: 1.0) }
