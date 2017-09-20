@@ -163,7 +163,7 @@ class MyView: MacawView {
 
 <img src="http://i.imgur.com/isxDcoi.png" width="475" height="158">
 
-Note that we align text and choose shape form so that center of each node was in the (0,0) point, and then we move each node to the center of the screen. Actually, we don't need to move each node in the group, because we can move the group itself. Let's update our code a little bit:
+Note that we align text and choose shape form so that center of each node is in the `(0, 0)` point, and then we move each node to the center of the screen. Actually, we don't need to move each node in the group, because we can move the group itself. Let's update our code a little bit:
 
 ```swift
 class MyView: MacawView {
@@ -187,7 +187,7 @@ class MyView: MacawView {
 
 ## Image
 
-Final node in our arsenal is Image. It has following properties:
+Final node in our arsenal is `Image`. It has following properties:
 * `src` - path to a raster image
 * `w`/`h` - width/height used to draw image on the screen
 * `xAlign`/`yAlign`/`aspectRatio` - alignment properties
@@ -382,11 +382,11 @@ In this case animation will start as soon as possible to gradually hide the node
 
 You can think about animation as a combination of three major parts:
 * property you would like to animate
-* duration between animation start and finish. By default it's always 1 second.
+* duration between animation start and finish (by default, 1 second)
 * function used to generate values for each animation step
 
 Macaw allows you to specify function directly, however usually it's easier to describe animation route as a combination of other 3 properties:
-* `from` - initial value which will be set to a property before start. By default, the current value will be used
+* `from` - initial value which will be set to a property before start (by default, current value)
 * `to` - final property value
 * `easing` - functions specify the rate of change of a property over time
 
