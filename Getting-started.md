@@ -212,7 +212,7 @@ let color1 = Color.blue
 let color2 = Color(val: 0xfcc07c)
 ```
 
-In the Color class you may find other utilities to create it:
+In the `Color` class you may find other utilities to create it:
 
 ```swift
 let color3 = Color.rgb(r: 123, g: 17, b: 199)
