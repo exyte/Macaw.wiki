@@ -116,7 +116,7 @@ class MyView: MacawView {
 
 <img src="http://i.imgur.com/yTiAG63.png" width="475" height="158">
 
-As you may notice, Text doesn't have specific position like Shape. That's because every node has property `place` which allows to arrange node on a scene relative to its parent, and even rotate and/or scale it. We'll discuss this property in details below, but for now we can use it in the following way:
+As you may notice, `Text` doesn't have specific position like `Shape`. That's because every node has property `place` which allows to arrange node on a scene relative to its parent, and even rotate and/or scale it. We'll discuss this property in details below, but for now we can use it in the following way:
 
 ```swift
 text.place = .move(dx: 100, dy: 75)
@@ -429,7 +429,7 @@ bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1)
 
 <img src="http://i.imgur.com/mqXfTwR.gif" width="460" height="502">
 
-Sometimes it useful to create animation once and then play/stop it based on a user event. To allow this scenario, Macaw provides `animation` method which creates animation and allows to manage it later.
+Sometimes it is useful to create animation once and then play/stop it based on a user event. Macaw provides `animation` method which creates animation and allows to manage it later.
 
 This approach can be implemented with the following code:
 
