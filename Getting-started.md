@@ -429,9 +429,7 @@ bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1)
 
 <img src="http://i.imgur.com/mqXfTwR.gif" width="460" height="502">
 
-Sometimes it is useful to create animation once and then play/stop it based on a user event. Macaw provides `animation` method which creates animation and allows to manage it later.
-
-This approach can be implemented with the following code:
+Sometimes it is useful to create animation once and then play/stop it based on a user event. Macaw provides `animation` method to create animation which can be managed later, see the following example:
 
 ```swift
 var animations: [Animation] = []
