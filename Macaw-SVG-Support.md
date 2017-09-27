@@ -4,7 +4,7 @@ Macaw is able to correctly parse, render and serialize 71% (371 out of 521) of t
 
 We processed SVG 1.1 test suite with Macaw, parsed and serialized into new SVG files, then converted these new SVG files and reference SVG into PNGs and compared them with ImageMagick. To convert from SVG we used Google Chrome in both cases and defined it to be a reference/baseline renderer.
 
-Test PASSES only if Diff value is less than 5%.
+Test PASSES only if Diff value is less than 6%. With this threshold 15% (82 out of 521) of tests pass.
 
 |     | Test name                              | Number of pixels which differ with RMSE | DIff %  | 
 |-----|----------------------------------------|-----------------------------------------|---------| 
