@@ -383,6 +383,7 @@ Test PASSES only if Diff value is less than 5%.
 ### Failing Tests
 
 The following tests could not be processed at all, which means that Macaw's SVG parser crashed while parsing these files or it was meaningless to compare static images (animation):
+
 ```
 animate-dom-01-f-manual
 animate-dom-02-f-manual
@@ -533,4 +534,5 @@ types-domfittoviewbox-01-f-manual
 types-domlengthlist-01-f-manual
 types-domnumberlist-01-f-manual
 types-domstringlist-01-f-manual
-types-domtransformable-01-f-manual```
+types-domtransformable-01-f-manual
+```
