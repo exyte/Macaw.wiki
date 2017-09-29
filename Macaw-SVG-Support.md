@@ -7,7 +7,7 @@ Test PASSES only if Diff value is less than 6%.
 |Name                 |Percentage (%)|Absolute Value      |
 |---------------------|--------------|--------------------|
 |Total amount of tests| 100          | 521                |
-|Passed               | 15.74        | 82                 |
-|Failed               | 84.26        | 439                |
-|Failed to parse      | 28.79        | 150                |
+|Passed               | 16           | 82                 |
+|Failed               | 84           | 439                |
+|Failed to parse      | 29           | 150                |
 
