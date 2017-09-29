@@ -6,10 +6,10 @@ We processed SVG 1.1 test suite with Macaw, parsed and serialized into new SVG f
 
 Test PASSES only if Diff value is less than 6%. With this threshold 15% (82 out of 521) of tests pass.
 
-Tests passed (%, absolute value): 15.7389635317,82
+|Name                 | Percentage   | Absolute Value (%) |
+|---------------------|--------------|--------------------|
+|Total amount of tests| 100          | 521                |
+|Tests passed         | 15.7389635317| 82                 |
+|Tests failed         | 84.2610364683| 439                |
+|Tests failed to parse| 28.7907869482| 150                |
 
-Tests failed (%, absolute value): 84.2610364683,439
-
-Tests failed to parse (%, absolute value): 28.7907869482,150
-
-Total amount of tests: 521
