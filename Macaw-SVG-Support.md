@@ -11,3 +11,29 @@ Test PASSES only if Diff value is less than 6%.
 |Failed               | 84%           | 439                |
 |Failed to parse      | 29%           | 150                |
 
+# How To Run SVG 1.1 Test Harness
+
+First you will need to checkout `task/test-svg-coverage` branch from Macaw main repository.
+
+## Install prerequisites:
+* Python 2.7
+```
+brew install python
+```
+
+* Selenium
+```
+brew install chromedriver
+```
+
+## Running Test Harness
+
+1. Go to Macaw/MacawTests/scripts and do sanity check to make sure that everything is OK:
+```
+./sanity-check.sh
+```
+
+Fix errors if there are any. Script will also try to fix possible problems, e.g. create missing folders.
+
+2. Open Macaw project in Xcode and run execute `MacawSVGTestSuite`.
+TODO: Finish script to automate this step.
