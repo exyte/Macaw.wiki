@@ -21,7 +21,7 @@ First you will need to checkout `task/test-svg-coverage` branch from Macaw main 
 brew install python
 ```
 
-* Selenium
+* Selenium and ChromeDriver
 ```
 brew install chromedriver
 pip install selenium
