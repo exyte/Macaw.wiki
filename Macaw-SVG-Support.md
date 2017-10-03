@@ -24,6 +24,7 @@ brew install python
 * Selenium
 ```
 brew install chromedriver
+pip install selenium
 ```
 
 ## Running Test Harness
