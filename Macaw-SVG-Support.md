@@ -52,6 +52,13 @@ There are two ways to calculate coverage:
 1. For Macaw Rendering
 2. For Macaw Serialization (Google Chrome Rendering)
 
+Results data is always stored in `data.csv` file with the following format:
+```
+color-prof-01-f-manual,18213.2,0.277915
+color-prop-01-b-manual,14368.2,0.219245
+```
+
+
 ### To Run Test Suite with Macaw Rendering
 1. Open Macaw project in Xcode and run execute `MacawSVGTestSuiteWithViews`.
 2. Run `diff-all.sh` script in `Macaw/MacawTests/scripts` folder:
