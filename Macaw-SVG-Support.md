@@ -46,7 +46,20 @@ pip install selenium
 ./sanity-check.sh
 ```
 
-Fix errors if there are any. Script will also try to fix possible problems, e.g. create missing folders.
+Fix errors if there are any. Script will also try to fix possible problems, e.g. create missing folders. 
 
-2. Open Macaw project in Xcode and run execute `MacawSVGTestSuite`.
+There are two ways to calculate coverage:
+1. For Macaw Rendering
+2. For Macaw Serialization (Google Chrome Rendering)
+
+### To Run Test Suite with Macaw Rendering
+1. Open Macaw project in Xcode and run execute `MacawSVGTestSuiteWithViews`.
+2. Run `diff-all.sh` script in `Macaw/MacawTests/scripts` folder:
+```
+cd Macaw/MacawTests/scripts
+./diff-all.sh
+```
+
+### To Run Test Suite with Chrome Rendering
+Open Macaw project in Xcode and run execute `MacawSVGTestSuite`.
 TODO: Finish script to automate this step.
