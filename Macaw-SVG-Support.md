@@ -4,7 +4,7 @@ Test PASSES only if Diff value is less than 6%.
 
 ## Macaw 0.9.0 Results
 
-Data for Parse -> Render -> Save Image -> Compare with reference cycle:
+Data for Parse -> Render in Macaw -> Save Image -> Compare with reference cycle:
 
 |Name                 |Percentage (%) |Absolute Value      |
 |---------------------|---------------|--------------------|
@@ -14,7 +14,7 @@ Data for Parse -> Render -> Save Image -> Compare with reference cycle:
 |Failed to parse      | 29%           | 151                |
 
 
-Data for Parse -> Serialize -> Render SVG in Chrome cycle:
+Data for Parse -> Serialize -> Render SVG in Chrome -> Compare with reference cycle:
 
 |Name                 |Percentage (%) |Absolute Value      |
 |---------------------|---------------|--------------------|
