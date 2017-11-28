@@ -1,3 +1,10 @@
+## 0.9.1 (27 November 2017)
+* [#226](../issues/226): Fixed carthage build issues
+* [#170](../issues/170): Added basic CSS styles support for SVG
+* [#205](../issues/205): Fixed skewX/skewY in SVG parser
+* [#217](../issues/217): Fixed tap events for gradient-filled shapes
+* Improved SVG support
+
 ## 0.9.0 (20 September 2017)
 * Swift 4 Support
 
