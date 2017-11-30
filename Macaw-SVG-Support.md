@@ -28,6 +28,11 @@ Data for Parse -> Serialize -> Render SVG in Chrome -> Compare with reference cy
 First you will need to checkout `task/test-svg-coverage` branch from Macaw main repository.
 
 ## Install prerequisites:
+* ImageMagick
+```
+brew update && brew install imagemagick
+```
+
 * Python 2.7
 ```
 brew install python
