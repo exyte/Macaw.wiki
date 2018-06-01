@@ -1,3 +1,53 @@
+## 0.9.2 (1 June 2018)
+* [#33](../issues/33): Implement GaussianBlur effect rendering 
+* [#34](../issues/34): Implement DropShadow effect rendering
+* [#87](../issues/87): Support <svg> viewBox attribute 
+* [#123](../issues/123): Parse SVG filters to Macaw effects
+* [#172](../issues/172): Add support for fill-rule
+* [#173](../issues/173): Implement elliptical Arc support in path SVG shape 
+* [#185](../issues/185): Implement px m Stroke-dasharray 
+* [#186](../issues/186): Support stroke-dashoffset in SVG parser, renderer, and serializer
+* [#213](../issues/123): Managing events in case of overlapped views 
+* [#229](../issues/229): Characters warnings
+* [#234](../issues/234): iOS minimal version set to 9.1 
+* [#236](../issues/236): SVGView transparency
+* [#238](../issues/238): LinearGradient: Init with stops 
+* [#241](../issues/241): Text bounds not supporting font weight 
+* [#249](../issues/249): Node Tap handler breaks after animating
+* [#250](../issues/250): Bad position of a shape's group
+* [#251](../issues/251): Getting Unsupported Locus 
+* [#258](../issues/258): Quadratic path segments support
+* [#260](../issues/260): Shape with no fill and stroke still rendered with default settings 
+* [#261](../issues/261): "D" attribute of path parsed incorrectly 
+* [#271](../issues/271): Ellipses don't seem to be rendering correctly 
+* [#274](../issues/274): Fix rendering of Figma generated svgs
+* [#276](../issues/276): macOS doesn't have UIBezierPath 
+* [#284](../issues/284): Support Multi-tap and Long Press Gestures 
+* [#285](../issues/285): Add method to MacawView to find node at specified location 
+* [#289](../issues/289): defs section can be declared anywhere in SVG file
+* [#303](../issues/303): RadialGradient. Stop Offset > 1 (IOS) 
+* [#306](../issues/306): Named colors doesn't work in gradients 
+* [#309](../issues/309): Style attribute "display" is being ignored 
+* [#313](../issues/313): Gradients not parsing when they are not in <defs> group 
+* [#318](../issues/318): Can't parse translate attributes if they contain \n 
+* [#320](../issues/320): Add "currentColor" support
+* [#323](../issues/323): Reverse shape animation doesn't work 
+* [#325](../issues/325): Attribute "visibility" is ignored 
+* [#328](../issues/328): Fill opacity > 1 is processed incorrectly
+* [#335](../issues/335): Parse generic fonts from svg
+* [#337](../issues/337): SVGParser: Apply font weight to custom fonts 
+* [#342](../issues/342): Add percent support for svgSize 
+* [#348](../issues/348): Attribute stroke-miterlimit is ignored 
+* [#354](../issues/354): Paths with M are drawn incorrectly 
+* [#356](../issues/356): Path's stroke-dasharray is reversed 
+* [#376](../issues/376): Parsing of a path should stop after unsupported symbols
+* [#378](../issues/378): Gradient color in rgb() format is not being parsed 
+* [#380](../issues/380): Parse negative numbers without leading space symbol
+* Add multitap
+* Add Effect.dropShadow()
+* Parse SVG filters: feOffset, feGaussianBlur, feColorMatrix
+* Add big SVG test suite with 30% coverage
+
 ## 0.9.1 (27 November 2017)
 * [#226](../issues/226): Fixed carthage build issues
 * [#170](../issues/170): Added basic CSS styles support for SVG
