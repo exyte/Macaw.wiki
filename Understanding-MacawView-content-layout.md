@@ -70,6 +70,6 @@ And here we are:
 
 ## SVG Layout
 
-Some SVG files don't have fixed size. Instead they support flexible size and defined own layout using <a href="https://www.google.ru/search?q=svg+preserveaspectratio">`preserveAspectRatio`</a> attribute. Such SVG files set `width`/`height` to `100%` or avoid them (`100%` is default value of `width`/`height` properties).
+Some SVG files don't have fixed size. Instead they support flexible size and define own layout using <a href="https://www.google.ru/search?q=svg+preserveaspectratio">`preserveAspectRatio`</a> attribute. Such SVG files set `width`/`height` to `100%` or avoid them (`100%` is default value for `width`/`height` properties).
 
-In this case `MacawView` ignores `contentMode`/`contentLayout` and use layout defined in the SVG file.
+In this case `MacawView` ignores `contentMode`/`contentLayout` and uses layout defined in the SVG file.
