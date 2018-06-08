@@ -40,6 +40,8 @@ With content mode `Macaw` automatically updates display when view bounds will be
 
 <img src="https://i.imgur.com/0HvhwiI.png" height="300"/>
 
+> `scaleAspectFit` looks like reasonable default value, however it was only implemented in 0.9.2 version and to keep backward compatibility `Macaw` just map one coordinate system to another by default.
+
 ## Content Layout
 
 There is also `contentLayout` property and you can use it to create your own automatic layouts.
