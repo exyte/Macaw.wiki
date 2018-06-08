@@ -1,4 +1,4 @@
-> **Note**: this document describing features which available since 0.9.2 version.
+> **Note**: this document describing features which available since 0.9.2.
 
 ## Content Mode
 
@@ -67,3 +67,9 @@ view.contentLayout = MyLayout()
 And here we are:
 
 <img src="https://i.imgur.com/EJki7xB.png" width="250"/>
+
+## SVG Layout
+
+Some SVG files don't have fixed size. Instead they support flexible size and defined own layout using <a href="https://www.google.ru/search?q=svg+preserveaspectratio">`preserveAspectRatio`</a> attribute. Such SVG files set `width`/`height` to `100%` or avoid them (`100%` is default value of `width`/`height` properties).
+
+In this case `MacawView` ignores `contentMode`/`contentLayout` and use layout defined in the SVG file.
