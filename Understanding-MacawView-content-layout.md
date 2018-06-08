@@ -1,4 +1,4 @@
-> **Note**: this document describing features which available since 0.9.2.
+> **Note**: this document describes features which available since 0.9.2.
 
 ## Content Mode
 
