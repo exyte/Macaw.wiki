@@ -1,4 +1,4 @@
-## 0.9.2 (1 June 2018)
+## 0.9.2 (June 2018)
 * [#33](../issues/33): Implement GaussianBlur effect rendering 
 * [#34](../issues/34): Implement DropShadow effect rendering
 * [#87](../issues/87): Support <svg> viewBox attribute 
