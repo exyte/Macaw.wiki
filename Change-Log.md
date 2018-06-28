@@ -54,7 +54,9 @@
 * [#406](../issues/406): RoundRect exports to SVG without coordinates 
 * [#407](../issues/407): Shapes exports to SVG without their identifiers  
 * [#418](../issues/418): SVG False After Animation 
-* [#435](../issues/435): Missing initializer 'init(frame:)' in SVGView makes it unusable with IBDesignable   
+* [#435](../issues/435): Missing initializer 'init(frame:)' in SVGView makes it unusable with IBDesignable 
+* [#436](../issues/436): Fix image clip path 
+* [#437](../issues/437): Fix transform on clipped images  
 * [#440](../issues/440): Default SVG shape fill color is black  
 * Add multitap
 * Add Effect.dropShadow()
