@@ -2,12 +2,18 @@
 * [#33](../issues/33): Implement GaussianBlur effect rendering 
 * [#34](../issues/34): Implement DropShadow effect rendering
 * [#87](../issues/87): Support <svg> viewBox attribute 
+* [#108](../issues/108): SVGView svgNode property made open var instead of fileprivate var
+* [#116](../issues/116): Add shadow to Polyline 
 * [#123](../issues/123): Parse SVG filters to Macaw effects
+* [#161](../issues/161): Double tap and gesture priority 
+* [#169](../issues/169): SVG incorrect stroke/fill color parsing bug
 * [#172](../issues/172): Add support for fill-rule
 * [#173](../issues/173): Implement elliptical Arc support in path SVG shape 
 * [#185](../issues/185): Implement px m Stroke-dasharray 
 * [#186](../issues/186): Support stroke-dashoffset in SVG parser, renderer, and serializer
-* [#213](../issues/123): Managing events in case of overlapped views 
+* [#213](../issues/213): Managing events in case of overlapped views 
+* [#216](../issues/216): Close Path not recognized if there is no space 
+* [#218](../issues/218): Content Mode doesn't work  
 * [#229](../issues/229): Characters warnings
 * [#234](../issues/234): iOS minimal version set to 9.1 
 * [#236](../issues/236): SVGView transparency
@@ -16,6 +22,7 @@
 * [#249](../issues/249): Node Tap handler breaks after animating
 * [#250](../issues/250): Bad position of a shape's group
 * [#251](../issues/251): Getting Unsupported Locus 
+* [#252](../issues/252): Provide useful API to access Node bounds 
 * [#258](../issues/258): Quadratic path segments support
 * [#260](../issues/260): Shape with no fill and stroke still rendered with default settings 
 * [#261](../issues/261): "D" attribute of path parsed incorrectly 
@@ -40,12 +47,19 @@
 * [#348](../issues/348): Attribute stroke-miterlimit is ignored 
 * [#354](../issues/354): Paths with M are drawn incorrectly 
 * [#356](../issues/356): Path's stroke-dasharray is reversed 
+* [#374](../issues/374): Running animation ignoring the view's contentMode
 * [#376](../issues/376): Parsing of a path should stop after unsupported symbols
 * [#378](../issues/378): Gradient color in rgb() format is not being parsed 
 * [#380](../issues/380): Parse negative numbers without leading space symbol
+* [#406](../issues/406): RoundRect exports to SVG without coordinates 
+* [#407](../issues/407): Shapes exports to SVG without their identifiers  
+* [#418](../issues/418): SVG False After Animation 
+* [#435](../issues/435): Missing initializer 'init(frame:)' in SVGView makes it unusable with IBDesignable   
+* [#440](../issues/440): Default SVG shape fill color is black  
 * Add multitap
 * Add Effect.dropShadow()
 * Parse SVG filters: feOffset, feGaussianBlur, feColorMatrix
+* Parse basic SVG masks and clips
 * Add big SVG test suite with 30% coverage
 
 ## 0.9.1 (27 November 2017)
