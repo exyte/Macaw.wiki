@@ -1,68 +1,61 @@
-## 0.9.2 (June 2018)
-* [#33](../issues/33): Implement GaussianBlur effect rendering 
-* [#34](../issues/34): Implement DropShadow effect rendering
-* [#87](../issues/87): Support <svg> viewBox attribute 
-* [#108](../issues/108): SVGView svgNode property made open var instead of fileprivate var
-* [#116](../issues/116): Add shadow to Polyline 
-* [#123](../issues/123): Parse SVG filters to Macaw effects
-* [#161](../issues/161): Double tap and gesture priority 
-* [#169](../issues/169): SVG incorrect stroke/fill color parsing bug
-* [#172](../issues/172): Add support for fill-rule
-* [#173](../issues/173): Implement elliptical Arc support in path SVG shape 
-* [#185](../issues/185): Implement px m Stroke-dasharray 
-* [#186](../issues/186): Support stroke-dashoffset in SVG parser, renderer, and serializer
-* [#213](../issues/213): Managing events in case of overlapped views 
-* [#216](../issues/216): Close Path not recognized if there is no space 
-* [#218](../issues/218): Content Mode doesn't work  
-* [#229](../issues/229): Characters warnings
-* [#234](../issues/234): iOS minimal version set to 9.1 
-* [#236](../issues/236): SVGView transparency
-* [#238](../issues/238): LinearGradient: Init with stops 
-* [#241](../issues/241): Text bounds not supporting font weight 
-* [#249](../issues/249): Node Tap handler breaks after animating
-* [#250](../issues/250): Bad position of a shape's group
-* [#251](../issues/251): Getting Unsupported Locus 
-* [#252](../issues/252): Provide useful API to access Node bounds 
-* [#258](../issues/258): Quadratic path segments support
-* [#260](../issues/260): Shape with no fill and stroke still rendered with default settings 
-* [#261](../issues/261): "D" attribute of path parsed incorrectly 
-* [#271](../issues/271): Ellipses don't seem to be rendering correctly 
-* [#274](../issues/274): Fix rendering of Figma generated svgs
-* [#276](../issues/276): macOS doesn't have UIBezierPath 
-* [#284](../issues/284): Support Multi-tap and Long Press Gestures 
-* [#285](../issues/285): Add method to MacawView to find node at specified location 
-* [#289](../issues/289): defs section can be declared anywhere in SVG file
-* [#303](../issues/303): RadialGradient. Stop Offset > 1 (IOS) 
-* [#306](../issues/306): Named colors doesn't work in gradients 
-* [#309](../issues/309): Style attribute "display" is being ignored 
-* [#313](../issues/313): Gradients not parsing when they are not in <defs> group 
-* [#318](../issues/318): Can't parse translate attributes if they contain \n 
-* [#320](../issues/320): Add "currentColor" support
-* [#323](../issues/323): Reverse shape animation doesn't work 
-* [#325](../issues/325): Attribute "visibility" is ignored 
-* [#328](../issues/328): Fill opacity > 1 is processed incorrectly
-* [#335](../issues/335): Parse generic fonts from svg
-* [#337](../issues/337): SVGParser: Apply font weight to custom fonts 
-* [#342](../issues/342): Add percent support for svgSize 
-* [#348](../issues/348): Attribute stroke-miterlimit is ignored 
-* [#354](../issues/354): Paths with M are drawn incorrectly 
-* [#356](../issues/356): Path's stroke-dasharray is reversed 
-* [#374](../issues/374): Running animation ignoring the view's contentMode
-* [#376](../issues/376): Parsing of a path should stop after unsupported symbols
-* [#378](../issues/378): Gradient color in rgb() format is not being parsed 
-* [#380](../issues/380): Parse negative numbers without leading space symbol
-* [#406](../issues/406): RoundRect exports to SVG without coordinates 
-* [#407](../issues/407): Shapes exports to SVG without their identifiers  
-* [#418](../issues/418): SVG False After Animation 
-* [#435](../issues/435): Missing initializer 'init(frame:)' in SVGView makes it unusable with IBDesignable 
-* [#436](../issues/436): Fix image clip path 
-* [#437](../issues/437): Fix transform on clipped images  
-* [#440](../issues/440): Default SVG shape fill color is black  
-* Add multitap
-* Add Effect.dropShadow()
-* Parse SVG filters: feOffset, feGaussianBlur, feColorMatrix
-* Parse basic SVG masks and clips
-* Add big SVG test suite with 30% coverage
+## 0.9.2 (28 June 2018)
+* Huge SVG parser improvements (filters, masks, clips, viewBox and much more)
+* Integrated W3C tests with [30%+ coverage](https://github.com/exyte/Macaw/blob/master/MacawTests/w3c-test-suite.md)
+* [#33](../issues/33), [#34](../issues/34), [#116](../issues/116): Added [effects API](Effects)
+* [#108](../issues/108), [#218](../issues/218), [#374](../issues/374): Implemented [content mode and content layout](Understanding-MacawView-content-layout)
+* [#252](../issues/252), [#411](../issues/411): Added `Node.bounds` API
+* [#161](../issues/161), [#284](../issues/284): Added multi tap and long press support
+* [#87](../issues/87): Added support for SVG viewBox attribute 
+* [#123](../issues/123): Added support for SVG filters
+* [#137](../issues/137): Fixed problems with clipping during animation
+* [#149](../issues/149): Cleaned up model source code
+* [#169](../issues/169): Fixed incorrect SVG color parsing
+* [#172](../issues/172): Added support for fill-rule
+* [#173](../issues/173): Implemented elliptical Arc support in path SVG shape 
+* [#185](../issues/185): Implemented px m Stroke-dasharray 
+* [#186](../issues/186): Supported stroke-dashoffset in SVG parser, renderer and serializer
+* [#213](../issues/213): Added event managing in case of overlapped views 
+* [#216](../issues/216): Fixed SVG parser issue when close path not recognized if there is no space 
+* [#229](../issues/229): Fixed characters warnings
+* [#234](../issues/234): Fixed iOS minimal version to 9.0
+* [#236](../issues/236): Fixed SVGView transparency
+* [#238](../issues/238): Added `LinearGradient(degree:stops:)` constructor
+* [#241](../issues/241): Fixed Text bounds to consider font weight 
+* [#249](../issues/249): Fixed Node tap handler break after animating
+* [#250](../issues/250): Fixed issue with bad position of a shape's group
+* [#251](../issues/251): Fixed issue with getting unsupported locus
+* [#258](../issues/258): Added quadratic path segments support
+* [#260](../issues/260): Fixed Shape rendering without fill and stroke
+* [#261](../issues/261): Fixed SVG path parsing
+* [#271](../issues/271): Fixed issue with ellipses rendering
+* [#274](../issues/274): Fixed rendering of Figma generated svgs
+* [#276](../issues/276): Added `UIBezierPath` alternative for macOS
+* [#285](../issues/285): Added `MacawView.findNodeAt(Point)`
+* [#289](../issues/289): Added parsing of defs section anywhere in SVG file
+* [#303](../issues/303): Fixed gradients with stop offset > 1
+* [#306](../issues/306): Fixed rendering of named colors in gradient
+* [#309](../issues/309): Added "display" attribute support
+* [#313](../issues/313): Added parsing of gradients anywhere in <defs> group 
+* [#318](../issues/318): Fixed translate attributes parsing
+* [#320](../issues/320): Added "currentColor" support
+* [#323](../issues/323): Fixed reverse shape animation
+* [#325](../issues/325): Added "visibility" attribute support
+* [#328](../issues/328): Fixed parsing of opacity > 1
+* [#335](../issues/335): Added generic fonts supports in SVG
+* [#337](../issues/337): Added font weight support for custom fonts 
+* [#342](../issues/342): Added percent support for svgSize 
+* [#348](../issues/348): Added "stroke-miterlimit" attribute support
+* [#354](../issues/354): Fixed rendering of paths with M
+* [#356](../issues/356): Fixed reversed stroke-dasharray
+* [#376](../issues/376): Fixed parsing of a path with invalid symbols
+* [#378](../issues/378): Added parsing of gradient color in rgb() format
+* [#380](../issues/380): Fixed parsing of negative numbers without leading space symbol
+* [#406](../issues/406): Fixed `RoundRect` export to SVG
+* [#407](../issues/407): Fixed `Shape` export to SVG
+* [#435](../issues/435): Added 'SVGView(frame:)' initializer for `IBDesignable` 
+* [#436](../issues/436): Fixed image clip path
+* [#437](../issues/437): Fixed transform on clipped images
+* [#440](../issues/440): Fixed SVG shape fill color parsing
 
 ## 0.9.1 (27 November 2017)
 * [#226](../issues/226): Fixed carthage build issues
