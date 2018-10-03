@@ -1,3 +1,19 @@
+## 0.9.3 (3 October 2018)
+* [#480](../issues/480), [#481](../issues/481): Added Swift 4.2/Xcode 10 support
+* [#463](../issues/463): Added spring animation support
+* [#424](../issues/424), [#450](../issues/450): Added ability to check equality of any `Fill` instances
+* [#485](../issues/424): Replaced fatal errors with exception throws in SVGParser
+* [#471](../issues/471): Fixed crash on multi-touch
+* [#451](../issues/451): Added class tag support for text/css predefined styles
+* [#462](../issues/462): Fixed animation of fill var after first tap 
+* [#452](../issues/452): Improved support of styles attributes in SVG Parser
+* [#460](../issues/460): Improved SVG parsing API
+* [#461](../issues/461): Fixed some font rendering
+* [#453](../issues/453): Added serialization of new components: clip, mask, etc.
+* [#457](../issues/457): Fixed memory leaks
+* [#418](../issues/418), [#427](../issues/427): Fixed SVG morphing issues
+* [#449](../issues/449): Fixed typo in Rect.center()
+
 ## 0.9.2 (28 June 2018)
 * Huge SVG parser improvements (filters, masks, clips, viewBox and much more)
 * Integrated W3C tests with [30%+ coverage](https://github.com/exyte/Macaw/blob/master/MacawTests/w3c-test-suite.md)
