@@ -1,4 +1,4 @@
-## 0.9.3 (3 October 2018)
+## 0.9.3 (4 October 2018)
 * [#480](../issues/480), [#481](../issues/481): Added Swift 4.2/Xcode 10 support
 * [#463](../issues/463): Added spring animation support
 * [#424](../issues/424), [#450](../issues/450): Added ability to check equality of any `Fill` instances
