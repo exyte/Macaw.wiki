@@ -17,7 +17,7 @@ Once we associate node to some `MacawView` you will be able to access `NodeView`
 ```Swift
 protocol NodeView {
 
-    let view: Node
+    let node: Node
 
     let parent: NodeView?
 
