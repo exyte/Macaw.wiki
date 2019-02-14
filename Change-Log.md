@@ -1,3 +1,31 @@
+## 0.9.4 (14 February 2019)
+* New API:
+* * [#125](../issues/125), [#468](../issues/468): `Node.toNativeImage(size:layout:) -> UIImage/NSImage`
+* * [#526](../issues/526): `Pattern: Fill`
+* * [#502](../issues/502), [#507](../issues/507): `TouchPoint.location(in: .parent | .scene)`
+* [#331](../issues/331), [#506](../issues/506): Made `SVGParser` thread safe to allow using it in different threads
+* [#191](../issues/191): Added clip support to SVG serializer
+* [#347](../issues/347): Fixed issues related to usage of stroke and fill together
+* [#425](../issues/425), [#512](../issues/512): Improved morphing from one SVG to another when they have different viewboxes
+* [#473](../issues/473), [#474](../issues/474): Fixed custom font loading
+* [#486](../issues/486): Added minor events optimizations
+* [#489](../issues/473), [#490](../issues/474): Fixed bounds calculation exception
+* [#491](../issues/491): Added listener for `Image.src` changes
+* [#492](../issues/492): Allowed `<style>` tag to be used everywhere in SVG
+* [#493](../issues/493): Added group selectors support for SVG
+* [#494](../issues/494): Added XML namespaces support for SVG
+* [#496](../issues/496), [#497](../issues/497): Fixed `Stroke.offset` animation
+* [#498](../issues/498): Fixed parsing of radial gradient radius to include gradient transform
+* [#499](../issues/499): Fixed `display: none` in SVG
+* [#500](../issues/500): Fixed ignored mask attributes
+* [#501](../issues/501): Fixed `use` parsing in SVG
+* [#515](../issues/515): Added `dx/dy` values support for `<tspan>`
+* [#517](../issues/517): Fixed SVG in Example project to make it easier to try content mode
+* [#519](../issues/519): Fixed Swift version in podspec
+* [#520](../issues/520): Added missed dependencies in Carthage
+* [#522](../issues/522): Fixed slow animation start
+* [#525](../issues/525): Fixed animation layers overlay
+
 ## 0.9.3 (4 October 2018)
 * [#480](../issues/480), [#481](../issues/481): Added Swift 4.2/Xcode 10 support
 * [#463](../issues/463): Added spring animation support
