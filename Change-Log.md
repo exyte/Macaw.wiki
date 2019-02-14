@@ -9,7 +9,8 @@
 * [#425](../issues/425), [#512](../issues/512): Improved morphing from one SVG to another when they have different viewboxes
 * [#473](../issues/473), [#474](../issues/474): Fixed custom font loading
 * [#486](../issues/486): Added minor events optimizations
-* [#489](../issues/473), [#490](../issues/474): Fixed bounds calculation exception
+* [#488](../issues/488): Allowed using node instance across different views
+* [#489](../issues/473), [#490](../issues/474), [#510](../issues/510): Fixed bounds calculation exception
 * [#491](../issues/491): Added listener for `Image.src` changes
 * [#492](../issues/492): Allowed `<style>` tag to be used everywhere in SVG
 * [#493](../issues/493): Added group selectors support for SVG
