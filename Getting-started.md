@@ -19,7 +19,7 @@ This tutorial explains core Macaw concepts and introduces its API. By the end of
 
 # MacawView
 
-MacawView is a main class used to embed Macaw UI into your Cocoa interface. It extends UIView and can be used as a custom class for a view. Usually you create your own view extended from the MacawView with predefined structure:
+`MacawView` is a main class used to embed Macaw UI into your Cocoa interface. It extends `UIView` and can be used as a custom class for a view. Usually you create your own view extended from the `MacawView` with predefined structure:
 
 ```swift
 import Macaw
@@ -42,7 +42,7 @@ Macaw allows you to describe your interface as a combination of text, images and
 
 ## Shape
 
-Shape is a node in a scene representing geometry element. It has three major properties:
+`Shape` is a node in a scene representing geometry element. It has three major properties:
 * `form` - is it rectangle, circle, polygon or whatever else?
 * `fill` - colors inside the shape
 * `stroke` - colors of the border around the shape
@@ -64,9 +64,9 @@ class MyView: MacawView {
 
 <img src="http://i.imgur.com/3XbE7Xe.png" width="475" height="221">
 
-Macaw uses [Cocoa coordinate system](https://developer.apple.com/library/content/documentation/General/Conceptual/Devpedia-CocoaApp/CoordinateSystem.html). For instance, in the example above we draw a rectangle at `x=100` and `width=175`, i.e. centering it horizontally on the iPhone 6/6S screen. To support various screen sizes you have two options:
-* use fixed size for your view and align it on a device using Cocoa layout manager
-* layout scene on your own using actual size. Fortunately, vector graphics used by Macaw is highly scalable.
+Macaw uses [Cocoa coordinate system](https://developer.apple.com/library/content/documentation/General/Conceptual/Devpedia-CocoaApp/CoordinateSystem.html). For instance, in the example above we draw a rectangle at `x=100` and `width=175`, i.e. centering it horizontally on the iPhone X/XS screen. To support various screen sizes you have two options:
+* use fixed size for your view and align it on a device using auto layout
+* use `contentMode`/`contentLayout` to align content of a scene in a view. Fortunately, vector graphics used by Macaw is highly scalable.
 
 We just draw a simple rectangle, however Macaw has various geometry primitives you can use:
 
@@ -93,7 +93,7 @@ Use a style which makes your code easier to read.
 
 ## Text
 
-Another basic node in our scene is Text. It has following properties:
+Another basic node in our scene is `Text`. It has following properties:
 * `text` - the string we would like to display
 * `fill` - text color
 * `font` - name/size of a text font
@@ -137,7 +137,7 @@ We can also you `baseline` property to align text vertically.
 
 ## Group
 
-Now, we can combine several elements together using Group node. It has only one major property `contents`: array of nodes to combine.
+Now, we can combine several elements together using Group node. It has only one major property `contents` - array of nodes to combine.
 
 ```swift
 class MyView: MacawView {
@@ -201,7 +201,7 @@ let group = Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 
 
 <img src="http://i.imgur.com/OjPFYix.png" width="475" height="158">
 
-If width and height are not specified then original image size will be used. If only width or only height specified, then another parameter will be calculated to keep proportion.
+If width and height are not specified then original image size will be used. If only width or only height specified, then another parameter will be calculated to keep original proportion.
 
 # Coloring
 
@@ -236,7 +236,7 @@ let fill = LinearGradient(
         Stop(offset: 1, color: Color(val: 0xfc7600))])
 ```
 
-This declaration may look complex at the first sight. However, most of the time we don't need full declaration and can use another initializer. For example, we can update example above:
+This declaration may look complicated at the first sight. However, most of the time we don't need full declaration and can use another initializer. For example, we can update example above:
 
 ```swift
 let fill = LinearGradient(degree: 90, from: Color(val: 0xfcc07c), to: Color(val: 0xfc7600))
@@ -259,7 +259,7 @@ let shape = Shape(
 
 # Events
 
-Events allow user to interact with a scene. With Macaw you can handle tap/rotate/pan or pinch event on any node. Let's include the following line of code to the end of our `init` method:
+Events allow user to interact with a scene. With Macaw you can handle tap/rotate/pan or pinch event on every node. Let's include the following line of code to the end of our `init` method:
 
 ```swift
 shape.onTap { event in text.fill = Color.maroon }
@@ -269,26 +269,23 @@ Once user click on the button it will change title color to maroon:
 
 <img src="http://i.imgur.com/T6hJdjq.png" width="475" height="158">
 
-If you will run this example, you may found that events don't work when you click to the center of the button. That's because you actually clicking to the text which intercept shape events. We can handle this issue by adding same event handlers to text and image. However, the better solution would be to mark text and image as nodes which should not receive any events. This can be done by using `opaque` property:
+If you will run this example, you may found that events don't work when you click to the center of the button. That's because you actually clicking to the text which intercept shape events. We can handle this issue by adding same event handlers to text and image. However, the better solution would be to handle `onTap` on the group:
 
 ```swift
-let text = Text(
-    text: "Show", font: Font(name: "Serif", size: 21),
-    fill: Color.white, align: .mid, baseline: .mid,
-    place: .move(dx: 15, dy: 0), opaque: false)
-        
-let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
+group.onTap { event in text.fill = Color.maroon }
 ```
+
+Group receives all child events.
 
 # Transform
 
-As we saw earlier, you can use `place` property to move a node on a scene. Actually, `place` is an affine transformation matrix used to map points in one coordinate system to another. `Transform` class used by Macaw is quite similar to the [CGAffineTransform](https://developer.apple.com/documentation/coregraphics/cgaffinetransform) from the Core Graphics, so we will skip detailed examples in this tutorial.
+As we saw earlier, you can use `place` property to move a node on a scene. Actually, `place` is an affine transformation matrix used to map points in one coordinate system to another. `Transform` class used by Macaw is quite similar to the [CGAffineTransform](https://developer.apple.com/documentation/coregraphics/cgaffinetransform) from the Core Graphics, so you can read more about it there. Here is example showing what you can do using `place`.
 
 <img src="http://i.imgur.com/wgxSHBj.gif" width="460" height="473">
 
 # Charts
 
-We don't have charts. But it's easy to build. Let's reorganize example:
+Macaw doesn't have built-in charts. But you can easily build everything you need using basic API. Let's reorganize our sample:
 
 ```swift
 class MyView: MacawView {
@@ -303,13 +300,13 @@ class MyView: MacawView {
             form: Rect(x: -100, y: -15, w: 200, h: 30).round(r: 5),
             fill: LinearGradient(degree: 90, from: Color(val: 0xfcc07c), to: Color(val: 0xfc7600)),
             stroke: Stroke(fill: Color(val: 0xff9e4f), width: 1))
-        
+
         let text = Text(
             text: "Show", font: Font(name: "Serif", size: 21),
             fill: Color.white, align: .mid, baseline: .mid,
-            place: .move(dx: 15, dy: 0), opaque: false)
+            place: .move(dx: 15, dy: 0))
 
-        let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15), opaque: false)
+        let image = Image(src: "charts.png", w: 30, place: .move(dx: -40, dy: -15))
 
         return Group(contents: [shape, text, image], place: .move(dx: 375 / 2, dy: 75))
     }
@@ -319,12 +316,12 @@ class MyView: MacawView {
 
 <img src="http://i.imgur.com/wuz0JT6.png" width="475" height="158">
 
-Now add axis for out chart:
+Now let's add axis for our chart:
 
 ```swift
 required init?(coder aDecoder: NSCoder) {
     let button = MyView.createButton()
-    let chart = MyView.createChart(button.contents[0])
+    let chart = MyView.createChart(button)
     super.init(node: Group(contents: [button, chart]), coder: aDecoder)
 }
 
@@ -349,7 +346,7 @@ private static func createBars(_ button: Node) -> Group {
 
 <img src="http://i.imgur.com/jTQFa4H.png" width="475" height="538">
 
-Add bar chart:
+Finally we can add bar chart:
 
 ```swift
 static let data: [Double] = [101, 142, 66, 178, 92]    
@@ -372,7 +369,7 @@ private static func createBars(_ button: Node) -> Group {
 
 # Animation
 
-Animation is a process of changing scene properties in time. Every animatable property also have corresponding **variable** property in the same object which provides animation functions. For example, to animate `opacity` you can use `opacityVar` property, etc. The easiest way to animate a property is to use `animate` function:
+Animation in Macaw is a process of changing scene properties during some time. Every animatable property also have corresponding **variable** property in the same object which provides animation functions. For example, to animate `opacity` you can use `opacityVar` property, etc. The easiest way to animate a property is to use `animate` function:
 
 ```swift
 node.opacityVar.animate(to: 0)
@@ -392,9 +389,7 @@ Macaw allows you to specify function directly, however usually it's easier to de
 
 **TODO**: more details on easing.
 
-**TODO**: delay, repeatCount, etc.
-
-Let's add animation to our chart. First, you need to include `opacity: 0` to the initializer of each bar, so that our chart is initially invisible. Then in the bar loop we need to add following handler to the "Show" button:
+Let's add animation to our chart. First, you need to include `opacity: 0` to the initializer of each bar to make it initially invisible. Then in the bar loop we need to add following handler to the "Show" button:
 
 ```swift
 button.onTap { _ in bar.opacityVar.animate(to: 1.0) }
@@ -419,9 +414,7 @@ button.onTap { _ in
 }
 ```
 
-**TODO**: show current effect.
-
-Finally let's show bars with different delays. This can be achieved by using `delay` parameter:
+Finally let's show bars one after another. This can be achieved by using `delay` parameter:
 
 ```swift
 bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1)
@@ -429,10 +422,10 @@ bar.placeVar.animate(to: .move(dx: 0, dy: -data[i]), delay: Double(i) * 0.1)
 
 <img src="http://i.imgur.com/mqXfTwR.gif" width="460" height="502">
 
-Sometimes it is useful to create animation once and then play/stop it based on a user event. Macaw provides `animation` method to create animation which can be managed later, see the following example:
+Sometimes it is useful to create animation once and then play/stop it based on user events. Macaw provides `animation` method to create animation which can be managed later, see the following example:
 
 ```swift
-var animations: [Animation] = []
+var animations = [Animation]()
 for (i, item) in data.enumerated() {
     let bar = Shape(
         form: Rect(x: Double(i) * 50 + 25, y: 0, w: 30, h: item),
@@ -444,11 +437,11 @@ for (i, item) in data.enumerated() {
 button.onTap { _ in animations.combine().play() }
 ```
 
-Check out [full source code](https://github.com/exyte/Macaw-Examples/blob/master/GettingStarted/UI/Main/MyView.swift).
+And that's it! Check out [full source code](https://github.com/exyte/Macaw-Examples/blob/master/GettingStarted/UI/Main/MyView.swift).
 
 # SVG
 
-Macaw has built in SVG support. You can use `SVGParser.parse` method to read SVG file into Macaw node which you can include into your scene or pass it directly to a MacawView.
+Macaw has built in SVG support. You can use `SVGParser.parse` method to read SVG file into Macaw node which you can include into your scene or pass it directly to a `MacawView`.
 
 ```swift
 class SVGTigerView: MacawView {
@@ -460,9 +453,10 @@ class SVGTigerView: MacawView {
 
 <img src="http://i.imgur.com/7r1PTvE.png" width="487" height="758">
 
-You can also serialize Macaw nodes into an SVG document with `SVGSerializer.serialize` method and further manipulate with the returned `String` to print it out or write to a file.
+Also you can use `SVGView` to add SVG to your app from the storyboard:
+* Drop `View` from 'Object Library'
+* Select `SVGView` class as a view class
+* Specify SVG file name to render
 
-```swift
-let node = try! SVGParser.parse(path: "tiger")
-print(SVGSerializer.serialize(node: node))
+<img src="http://i.imgur.com/vscQ7y4.png" width="600">
 ```
