@@ -388,6 +388,7 @@ Macaw allows you to specify function directly, however usually it's easier to de
 * `easing` - functions specify the rate of change of a property over time
 
 There are various easing functions you can use:
+
 <img src="http://i.imgur.com/qU3u1lb.gif" width="347" height="407">
 
 Let's add animation to our chart. First, you need to include `opacity: 0` to the initializer of each bar to make it initially invisible. Then in the bar loop we need to add following handler to the "Show" button:
