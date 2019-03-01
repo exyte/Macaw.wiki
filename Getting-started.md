@@ -137,7 +137,7 @@ We can also use `baseline` property to align a text vertically.
 
 ## Group
 
-Now, we can combine several elements together using a Group node. It has only one major property `contents` - an array of nodes to combine.
+Now, we can combine several elements together using a `Group` node. It has only one major property `contents` - an array of nodes to combine.
 
 ```swift
 class MyView: MacawView {
