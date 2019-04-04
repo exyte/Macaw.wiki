@@ -1,3 +1,10 @@
+## 0.9.5 (4 April 2019)
+* [#555](../issues/555), [#556](../issues/556), [#554](../issues/554), [#532](../issues/532): Swift 5 Support
+* New API:
+* * [#534](../issues/534), [#537](../issues/537): `Text.kerning`
+* [#541](../issues/541), [#551](../issues/551), [#553](../issues/553): Fix animation issues 
+* [#536](../issues/536): Open `Pattern` initializer
+
 ## 0.9.4 (14 February 2019)
 * New API:
 * * [#125](../issues/125), [#468](../issues/468): `Node.toNativeImage(size:layout:) -> UIImage/NSImage`
