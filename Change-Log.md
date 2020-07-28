@@ -4,6 +4,7 @@
 * New API:
 * * [#689](../issues/689): `CGPath.toMacaw`, `NSBezierPath.toMacaw`, `UIBezierPath.toMacaw`
 * * [#718](../issues/718): `Node.nodeBy(predicate: (Node) -> Bool)`
+* * [#561](../issues/561): `MacawView.zoom.enable(move:scale:rotate:)`
 * [#717](../issues/717): Fixed retain cycle between GroupRenderer and `parentRenderer`
 * [#716](../issues/716): Fixed retain cycles between MacawView and MacawZoom
 * [#715](../issues/715): Fixed `onTap(..)` handler - unable to add second tap handler
