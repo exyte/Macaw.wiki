@@ -1,3 +1,44 @@
+## 0.9.7 (in progress)
+* [#706](../issues/706), [#709](../issues/709), [#719](../issues/719): Swift 5.3 support
+* [#652](../issues/652), [#664](../issues/664): Added Swift Package Manager support 
+* New API:
+* * [#689](../issues/689): `CGPath.toMacaw`, `NSBezierPath.toMacaw`, `UIBezierPath.toMacaw`
+* * [#718](../issues/718): `Node.nodeBy(predicate: (Node) -> Bool)`
+* [#717](../issues/717): Fixed retain cycle between GroupRenderer and `parentRenderer`
+* [#716](../issues/716): Fixed retain cycles between MacawView and MacawZoom
+* [#715](../issues/715): Fixed `onTap(..)` handler - unable to add second tap handler
+* [#702](../issues/702), [#703](../issues/703): Moved to the latest Xcode
+* [#701](../issues/701): Dropped uses of regular expressions for parsing
+* [#698](../issues/698), [#700](../issues/700): Updated ios support to 9.0 in the Readme
+* [#695](../issues/695), [#696](../issues/696): Fixed wrong vector rotation
+* [#692](../issues/692), [#694](../issues/694): Fixed unexpected animation when changing Shape's fill color
+* [#687](../issues/687): Fixed polyline and polygon points parsing
+* [#671](../issues/671): Added correct zoom-scroll handling
+* [#644](../issues/644): Fixed SVG gradient issues
+* [#640](../issues/640), [#641](../issues/641): Fixed crash in `SVGParser.doubleFromString` method 
+* [#638](../issues/638): Fixed SVG parser
+* [#637](../issues/637), [#639](../issues/639): Fixed crash in parsing pattern 
+* [#610](../issues/610), [#616](../issues/616): Enabled Macaw Catalyst support
+* [#597](../issues/597), [#599](../issues/599), [#661](../issues/661): Fixed memory leak when using Event handlers
+* [#578](../issues/578), [#579](../issues/579), [#581](../issues/581): Added more SVG tests
+* [#573](../issues/573): Fixed memory leak with Image objects 
+* [#571](../issues/571): Fixed crash during font loading with "bold" weight
+* [#568](../issues/568): Added animation layer hierarchy 
+* [#548](../issues/548), [#574](../issues/574): Made imageContextStack safe
+* [#528](../issues/528): Fixed SVGParser.parse() memory leak issue
+* [#445](../issues/445), [#583](../issues/583), [#584](../issues/584), [#586](../issues/586), [#587](../issues/587), [#600](../issues/600): Added rendering tests
+* [#399](../issues/399), [#575](../issues/575): Process defs inside group with no id SVG
+* [#396](../issues/396), [#582](../issues/582): Improve displaying of gradients SVG
+* [#395](../issues/395), [#577](../issues/577): Flags for 'a' path segment type may not be separated properly SVG
+* [#393](../issues/393), [#590](../issues/590): Improved mask support 
+* [#388](../issues/388), [#576](../issues/576): Process more than one color for a node SVG
+* [#387](../issues/387), [#535](../issues/535): 'system' color support SVG
+* [#71](../issues/71): Base64 support for Image.src enhancement
+
+
+## 0.9.6 (10 April 2020)
+* [#675](..issues/675), [#677](..issues/677), [#678](..issues/678), [#679](..issues/679), [#668](../issues/668): Swift 5.2 support
+
 ## 0.9.5 (4 April 2019)
 * [#555](../issues/555), [#556](../issues/556), [#554](../issues/554), [#532](../issues/532): Swift 5 Support
 * New API:
