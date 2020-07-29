@@ -14,6 +14,7 @@
 * [#695](../issues/695), [#696](../issues/696): Fixed wrong vector rotation
 * [#692](../issues/692), [#694](../issues/694): Fixed unexpected animation when changing Shape's fill color
 * [#687](../issues/687): Fixed polyline and polygon points parsing
+* [#680](../issues/680): Respect scale on rendering
 * [#671](../issues/671): Added correct zoom-scroll handling
 * [#644](../issues/644): Fixed SVG gradient issues
 * [#640](../issues/640), [#641](../issues/641): Fixed crash in `SVGParser.doubleFromString` method 
@@ -35,7 +36,6 @@
 * [#388](../issues/388), [#576](../issues/576): Process more than one color for a node SVG
 * [#387](../issues/387), [#535](../issues/535): 'system' color support SVG
 * [#71](../issues/71): Base64 support for Image.src enhancement
-
 
 ## 0.9.6 (10 April 2020)
 * [#675](..issues/675), [#677](..issues/677), [#678](..issues/678), [#679](..issues/679), [#668](../issues/668): Swift 5.2 support
