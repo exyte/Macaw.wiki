@@ -1,4 +1,4 @@
-## 0.9.7 (in progress)
+## 0.9.7 (30 July 2020)
 * [#706](../issues/706), [#709](../issues/709), [#719](../issues/719): Swift 5.3 support
 * [#652](../issues/652), [#664](../issues/664): Added Swift Package Manager support 
 * New API:
