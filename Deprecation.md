@@ -37,3 +37,48 @@ Actually, yes. You can publish your PRs so that other people can use it in their
 ## Does it make sense to use Macaw for a new project?
 
 No. Please check out [SwiftUI](https://developer.apple.com/xcode/swiftui/) if you'd like to use a modern and declarative UI framework for your app. And if you need a powerful SVG support - please use [SVGView](https://github.com/exyte/SVGView).
+
+## Thanks
+
+Great thanks to all external contributors:
+* [@devsedo](https://github.com/devsedo)
+* [@devpolant](https://github.com/devpolant)
+* [@sroik](https://github.com/sroik)
+* [@K-Be](https://github.com/K-Be)
+* [@khoren93](https://github.com/khoren93)
+* [@fdelencl](https://github.com/fdelencl)
+* [@fassko](https://github.com/fassko)
+* [@damienpontifex](https://github.com/damienpontifex)
+* [@cHaLkdusT](https://github.com/cHaLkdusT)
+* [@aure](https://github.com/aure)
+* [@hotbott](https://github.com/hotbott)
+* [@TomasLinhart](https://github.com/TomasLinhart)
+* [@scorsinsc](https://github.com/scorsinsc)
+* [@revever](https://github.com/revever)
+* [@fangpenlin](https://github.com/fangpenlin)
+* [@LordJashin32](https://github.com/LordJashin32)
+* [@stephsharp](https://github.com/stephsharp)
+* [@MrAlek](https://github.com/MrAlek)
+* [@nverinaud](https://github.com/nverinaud)
+* [@evgeny-sureev](https://github.com/evgeny-sureev)
+* [@vox-humana](https://github.com/vox-humana)
+* [@qe0](https://github.com/qe0)
+
+And our team, contributing to Macaw:
+* [@f3dm76](https://github.com/f3dm76)
+* [@vhailor13](https://github.com/vhailor13)
+* [@ystrot](https://github.com/ystrot)
+* [@shipinev](https://github.com/shipinev)
+* [@zapletnev](https://github.com/zapletnev)
+* [@amarunko](https://github.com/amarunko)
+* [@kayuri](https://github.com/kayuri)
+* [@nikita-afonasov](https://github.com/nikita-afonasov)
+* [@manindaniil](https://github.com/manindaniil)
+* [@basilche](https://github.com/basilche)
+* [@mgoldin](https://github.com/mgoldin)
+
+Hope to see you all and work together on some other projects, e.g. [SVGView](https://github.com/exyte/SVGView) 😉
+
+--<br>
+Best regards,<br>
+Yuri Strot
